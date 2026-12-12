@@ -8,10 +8,10 @@
 </head>
 <body>
 
-  <!-- 1. 상단: 로고 + 유틸 메뉴 -->
+  <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
   <div class="top-bar">
     <div class="inner">
-      <h1><a href="index.html" class="logo img-box">petbly 펫블리</a></h1>
+      <h1><a href="index.html" class="logo"><span class="logo-paw">🐾</span>petbly <b>펫블리</b></a></h1>
       <ul class="util-menu">
         <li><a href="login.html">로그인</a></li>
         <li><a href="join.html">회원가입</a></li>
@@ -22,20 +22,34 @@
     </div>
   </div>
 
-  <!-- 2. 내비게이션 + 검색 -->
+  <!-- 내비게이션: 마우스를 올리면 2차 메뉴가 펼쳐져요 -->
   <nav class="gnb-wrap">
     <div class="inner">
       <ul class="gnb">
-        <li><a href="about.html">브랜드 소개</a></li>
-        <li><a href="dogshop.html">강아지 샵</a></li>
-        <li><a href="catshop.html">고양이 샵</a></li>
-        <li><a href="subscribe.html">정기배송</a></li>
-        <li><a href="review.html">상품 리뷰</a></li>
-        <li><a href="event.html">이벤트</a></li>
-        <li><a href="support.html">고객센터</a></li>
+        <li><a href="about.html">브랜드 소개</a>
+          <ul class="sub"><li><a href="about.html#story">펫블리 스토리</a></li><li><a href="about.html#care">맞춤 케어 가이드</a></li><li><a href="about.html#nanum">함께하는 나눔</a></li></ul>
+        </li>
+        <li><a href="dogshop.html">강아지 샵</a>
+          <ul class="sub wide"><li><a href="dogshop.html">전체상품</a></li><li><a href="dogshop.html?cat=사료">사료</a></li><li><a href="dogshop.html?cat=간식">간식</a></li><li><a href="dogshop.html?cat=영양제">영양제</a></li><li><a href="dogshop.html?cat=리드줄·하네스">리드줄·하네스</a></li><li><a href="dogshop.html?cat=의류">의류</a></li><li><a href="dogshop.html?cat=장난감">장난감</a></li><li><a href="dogshop.html?cat=위생용품">위생용품</a></li><li><a href="dogshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li><a href="catshop.html">고양이 샵</a>
+          <ul class="sub wide"><li><a href="catshop.html">전체상품</a></li><li><a href="catshop.html?cat=사료">사료</a></li><li><a href="catshop.html?cat=간식">간식</a></li><li><a href="catshop.html?cat=영양제">영양제</a></li><li><a href="catshop.html?cat=모래·화장실">모래·화장실</a></li><li><a href="catshop.html?cat=스크래쳐·캣타워">스크래쳐·캣타워</a></li><li><a href="catshop.html?cat=장난감">장난감</a></li><li><a href="catshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li><a href="subscribe.html">정기배송</a>
+          <ul class="sub"><li><a href="subscribe.html#guide">정기배송 안내</a></li><li><a href="subscribe.html#items">정기배송 상품</a></li><li><a href="subscribe.html#apply">정기배송 신청</a></li></ul>
+        </li>
+        <li><a href="review.html">상품 리뷰</a>
+          <ul class="sub"><li><a href="review.html?tab=all">전체 리뷰</a></li><li><a href="review.html?tab=photo">포토 리뷰</a></li><li><a href="review.html?tab=mypet">마이펫 맞춤 리뷰</a></li></ul>
+        </li>
+        <li><a href="event.html">이벤트</a>
+          <ul class="sub"><li><a href="event.html#ing">진행중인 이벤트</a></li><li><a href="event.html#winner">당첨자 발표</a></li></ul>
+        </li>
+        <li><a href="support.html">고객센터</a>
+          <ul class="sub"><li><a href="support.html#notice">공지사항</a></li><li><a href="support.html#faq">자주 묻는 질문</a></li><li><a href="support.html#qna">1:1 문의</a></li></ul>
+        </li>
       </ul>
-      <form class="search" onsubmit="event.preventDefault(); alert('검색 기능은 준비 중입니다.');">
-        <input type="text" placeholder="검색어를 입력하세요">
+      <form class="search" action="search.html">
+        <input type="text" name="q" placeholder="검색어를 입력하세요" aria-label="검색어">
         <button type="submit" aria-label="검색">🔍</button>
       </form>
     </div>
@@ -44,9 +58,9 @@
   <!-- 3. 메인 배너 슬라이드 -->
   <section class="slider">
     <div class="slides">
-      <div class="slide img-box">메인 배너 이미지 1<small>신상품 소개</small></div>
-      <div class="slide img-box">메인 배너 이미지 2<small>기획전</small></div>
-      <div class="slide img-box">메인 배너 이미지 3<small>이벤트</small></div>
+      <a class="slide" href="dogshop.html?cat=의류"><img src="images/banner1.jpg" alt="따뜻한 겨울, 포근한 우리 아이 - 겨울 신상 컬렉션"></a>
+      <a class="slide" href="join.html"><img src="images/banner2.jpg" alt="우리 아이에게 딱 맞는 상품만 골라요 - 마이펫 맞춤 추천"></a>
+      <a class="slide" href="subscribe.html"><img src="images/banner3.jpg" alt="사료와 모래는 정기배송으로 편하게 - 정기배송 10% 할인"></a>
     </div>
     <button class="slider-btn prev" aria-label="이전">‹</button>
     <button class="slider-btn next" aria-label="다음">›</button>
@@ -62,19 +76,34 @@
       </div>
       <div class="mypet-box">
         <div class="mypet-left">
-          <div class="img-box">마이펫 사진</div>
+          <div class="img-box"><img src="images/mypet.jpg" alt="하얀 포메라니안">마이펫 사진</div>
           <p id="petText">마이펫을 등록하면<br>우리 아이에게 맞는 상품을 추천해 드려요</p>
           <a href="join.html" class="btn-main" id="petBtn">마이펫 등록하기</a>
         </div>
         <div class="mypet-right">
           <p class="guide" id="petGuide">마이펫 등록 후 : 초코 (말티즈 · 8살 · 3.2kg) 에게 추천하는 상품</p>
           <div class="grid-4">
-            <div class="product" data-id="r1" data-name="시니어 소형견 사료 2kg" data-price="32000"><a href="detail.html"><div class="img-box">추천 상품</div><p class="name">시니어 소형견 사료 2kg</p></a><p class="price">32,000원</p><button class="cart-btn">장바구니 담기</button></div>
-            <div class="product" data-id="r2" data-name="관절 영양 간식" data-price="15900"><a href="detail.html"><div class="img-box">추천 상품</div><p class="name">관절 영양 간식</p></a><p class="price">15,900원</p><button class="cart-btn">장바구니 담기</button></div>
-            <div class="product" data-id="r3" data-name="저자극 배변패드 100매" data-price="18500"><a href="detail.html"><div class="img-box">추천 상품</div><p class="name">저자극 배변패드 100매</p></a><p class="price">18,500원</p><button class="cart-btn">장바구니 담기</button></div>
-            <div class="product" data-id="r4" data-name="노령견 메모리폼 방석" data-price="39000"><a href="detail.html"><div class="img-box">추천 상품</div><p class="name">노령견 메모리폼 방석</p></a><p class="price">39,000원</p><button class="cart-btn">장바구니 담기</button></div>
+            <div class="product" data-id="r1" data-name="시니어 소형견 사료 2kg" data-price="32000"><a href="detail.html?id=r1"><div class="img-box"><img src="images/r1.jpg" alt="시니어 소형견 사료 2kg" onerror="this.remove()">추천 상품</div><p class="name">시니어 소형견 사료 2kg</p></a><p class="price">32,000원</p><button class="cart-btn">장바구니 담기</button></div>
+            <div class="product" data-id="r2" data-name="관절 영양 간식" data-price="15900"><a href="detail.html?id=r2"><div class="img-box"><img src="images/r2.jpg" alt="관절 영양 간식" onerror="this.remove()">추천 상품</div><p class="name">관절 영양 간식</p></a><p class="price">15,900원</p><button class="cart-btn">장바구니 담기</button></div>
+            <div class="product" data-id="r3" data-name="저자극 배변패드 100매" data-price="18500"><a href="detail.html?id=r3"><div class="img-box"><img src="images/r3.jpg" alt="저자극 배변패드 100매" onerror="this.remove()">추천 상품</div><p class="name">저자극 배변패드 100매</p></a><p class="price">18,500원</p><button class="cart-btn">장바구니 담기</button></div>
+            <div class="product" data-id="r4" data-name="노령견 메모리폼 방석" data-price="39000"><a href="detail.html?id=r4"><div class="img-box"><img src="images/r4.jpg" alt="노령견 메모리폼 방석" onerror="this.remove()">추천 상품</div><p class="name">노령견 메모리폼 방석</p></a><p class="price">39,000원</p><button class="cart-btn">장바구니 담기</button></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 4-1. 마이펫 생일 배너 -->
+    <section class="bday" id="bday">
+      <div class="bday-text">
+        <span class="bday-badge" id="bdayBadge">🎂 생일 쿠폰</span>
+        <h3 id="bdayTitle">마이펫 생일을 등록하면 생일 쿠폰을 드려요</h3>
+        <p id="bdayDesc">생일 7일 전부터 생일 당일까지, 장바구니에서 10% 할인이 자동으로 적용돼요.</p>
+        <a href="join.html" class="btn-main" id="bdayBtn">마이펫 생일 등록하기</a>
+      </div>
+      <div class="bday-items">
+        <div class="product" data-id="g1" data-name="댕냥이 생일 케이크 (닭가슴살)" data-price="12900"><a href="detail.html?id=g1"><div class="img-box"><img src="images/g1.jpg" alt="댕냥이 생일 케이크 (닭가슴살)" onerror="this.remove()">생일 선물</div><p class="name">댕냥이 생일 케이크 (닭가슴살)</p></a><p class="price">12,900원</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="g2" data-name="파티 고깔모자 & 스카프 세트" data-price="9800"><a href="detail.html?id=g2"><div class="img-box"><img src="images/g2.jpg" alt="파티 고깔모자 & 스카프 세트" onerror="this.remove()">생일 선물</div><p class="name">파티 고깔모자 & 스카프 세트</p></a><p class="price">9,800원</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="g3" data-name="생일 노즈워크 플레이북" data-price="24000"><a href="detail.html?id=g3"><div class="img-box"><img src="images/g3.jpg" alt="생일 노즈워크 플레이북" onerror="this.remove()">생일 선물</div><p class="name">생일 노즈워크 플레이북</p></a><p class="price">24,000원</p><button class="cart-btn">장바구니 담기</button></div>
       </div>
     </section>
 
@@ -85,18 +114,31 @@
         <a href="dogshop.html" class="more">더보기 +</a>
       </div>
       <div class="grid-5">
-        <div class="product" data-id="b1" data-name="그레인프리 강아지 사료 6kg" data-price="54000"><a href="detail.html"><span class="rank">1</span><div class="img-box">상품 이미지</div><p class="name">그레인프리 강아지 사료 6kg</p></a><p class="price">54,000원</p><p class="star">★ 4.9 (리뷰 1,204)</p><button class="cart-btn">장바구니 담기</button></div>
-        <div class="product" data-id="b2" data-name="벤토나이트 고양이 모래 10L" data-price="12900"><a href="detail.html"><span class="rank">2</span><div class="img-box">상품 이미지</div><p class="name">벤토나이트 고양이 모래 10L</p></a><p class="price">12,900원</p><p class="star">★ 4.8 (리뷰 986)</p><button class="cart-btn">장바구니 담기</button></div>
-        <div class="product" data-id="b3" data-name="대형 배변패드 100매" data-price="19800"><a href="detail.html"><span class="rank">3</span><div class="img-box">상품 이미지</div><p class="name">대형 배변패드 100매</p></a><p class="price">19,800원</p><p class="star">★ 4.8 (리뷰 875)</p><button class="cart-btn">장바구니 담기</button></div>
-        <div class="product" data-id="b4" data-name="츄르 참치맛 20개입" data-price="11500"><a href="detail.html"><span class="rank">4</span><div class="img-box">상품 이미지</div><p class="name">츄르 참치맛 20개입</p></a><p class="price">11,500원</p><p class="star">★ 4.9 (리뷰 742)</p><button class="cart-btn">장바구니 담기</button></div>
-        <div class="product" data-id="b5" data-name="원목 스크래쳐 캣타워" data-price="89000"><a href="detail.html"><span class="rank">5</span><div class="img-box">상품 이미지</div><p class="name">원목 스크래쳐 캣타워</p></a><p class="price">89,000원</p><p class="star">★ 4.7 (리뷰 431)</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="b1" data-name="그레인프리 강아지 사료 6kg" data-price="54000"><a href="detail.html?id=b1"><span class="rank">1</span><div class="img-box"><img src="images/b1.jpg" alt="그레인프리 강아지 사료 6kg" onerror="this.remove()">상품 이미지</div><p class="name">그레인프리 강아지 사료 6kg</p></a><p class="price">54,000원</p><p class="star">★ 4.9 (리뷰 1,204)</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="b2" data-name="벤토나이트 고양이 모래 10L" data-price="12900"><a href="detail.html?id=b2"><span class="rank">2</span><div class="img-box"><img src="images/b2.jpg" alt="벤토나이트 고양이 모래 10L" onerror="this.remove()">상품 이미지</div><p class="name">벤토나이트 고양이 모래 10L</p></a><p class="price">12,900원</p><p class="star">★ 4.8 (리뷰 986)</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="b3" data-name="대형 배변패드 100매" data-price="19800"><a href="detail.html?id=b3"><span class="rank">3</span><div class="img-box"><img src="images/b3.jpg" alt="대형 배변패드 100매" onerror="this.remove()">상품 이미지</div><p class="name">대형 배변패드 100매</p></a><p class="price">19,800원</p><p class="star">★ 4.8 (리뷰 875)</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="b4" data-name="츄르 참치맛 20개입" data-price="11500"><a href="detail.html?id=b4"><span class="rank">4</span><div class="img-box"><img src="images/b4.jpg" alt="츄르 참치맛 20개입" onerror="this.remove()">상품 이미지</div><p class="name">츄르 참치맛 20개입</p></a><p class="price">11,500원</p><p class="star">★ 4.9 (리뷰 742)</p><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product" data-id="b5" data-name="원목 스크래쳐 캣타워" data-price="89000"><a href="detail.html?id=b5"><span class="rank">5</span><div class="img-box"><img src="images/b5.jpg" alt="원목 스크래쳐 캣타워" onerror="this.remove()">상품 이미지</div><p class="name">원목 스크래쳐 캣타워</p></a><p class="price">89,000원</p><p class="star">★ 4.7 (리뷰 431)</p><button class="cart-btn">장바구니 담기</button></div>
+      </div>
+    </section>
+
+    <!-- 5-1. 콜라보 한정판 -->
+    <section class="section collab" id="collab">
+      <div class="sec-head">
+        <h2>펫블리 × 몽글 작가 한정판 <small>일러스트 작가와 함께 만든 겨울 에디션 · 수량 한정</small></h2>
+        <span class="collab-dday" id="collabDday"></span>
+      </div>
+      <div class="grid-3">
+        <div class="product limited" data-id="c1" data-name="몽글 눈사람 패딩 조끼" data-price="38000"><a href="detail.html?id=c1"><div class="img-box"><img src="images/c1.jpg" alt="몽글 눈사람 패딩 조끼" onerror="this.remove()">한정판 이미지</div><p class="name">몽글 눈사람 패딩 조끼</p></a><p class="price">38,000원</p><div class="stock"><div class="stock-bar"><i style="width:23%"></i></div><span>남은 수량 <b>23</b> / 100개</span></div><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product limited" data-id="c2" data-name="몽글 겨울 담요 (S/M)" data-price="29000"><a href="detail.html?id=c2"><div class="img-box"><img src="images/c2.jpg" alt="몽글 겨울 담요 (S/M)" onerror="this.remove()">한정판 이미지</div><p class="name">몽글 겨울 담요 (S/M)</p></a><p class="price">29,000원</p><div class="stock"><div class="stock-bar"><i style="width:8%"></i></div><span>남은 수량 <b>8</b> / 100개</span></div><button class="cart-btn">장바구니 담기</button></div>
+        <div class="product limited" data-id="c3" data-name="몽글 일러스트 식기 세트" data-price="19500"><a href="detail.html?id=c3"><div class="img-box"><img src="images/c3.jpg" alt="몽글 일러스트 식기 세트" onerror="this.remove()">한정판 이미지</div><p class="name">몽글 일러스트 식기 세트</p></a><p class="price">19,500원</p><div class="stock"><div class="stock-bar"><i style="width:41%"></i></div><span>남은 수량 <b>41</b> / 100개</span></div><button class="cart-btn">장바구니 담기</button></div>
       </div>
     </section>
 
     <!-- 6. 정기배송 띠배너 -->
     <section class="sub-banner">
       <div class="left">
-        <div class="img-box">이미지</div>
+        <div class="img-box"><img src="images/sub.jpg" alt="정기배송 달력">이미지</div>
         <div>
           <h3>사료 · 모래 · 배변패드, 이제 정기배송으로</h3>
           <p>원하는 주기(2주·4주·8주)로 자동 배송 · 정기배송 시 최대 10% 할인</p>
@@ -111,7 +153,7 @@
     <div class="inner">
       <div class="sec-head">
         <h2>맞춤 케어 가이드 <small>시기별로 필요한 사료와 용품</small></h2>
-        <a href="about.html" class="more">전체 가이드 보기 +</a>
+        <a href="about.html#care" class="more">전체 가이드 보기 +</a>
       </div>
       <div class="tabs">
         <button class="active" data-tab="0">퍼피·키튼</button>
@@ -120,7 +162,7 @@
         <button data-tab="3">초보 보호자</button>
       </div>
       <div class="care-body">
-        <div class="img-box">가이드 대표 이미지</div>
+        <div class="img-box"><img id="careImg" src="images/care1.jpg" alt="맞춤 케어 가이드">가이드 대표 이미지</div>
         <div class="care-text">
           <h3 id="careTitle"></h3>
           <p id="careDesc"></p>
@@ -132,18 +174,36 @@
   </section>
 
   <main class="inner">
+    <!-- 7-1. 나눔 에디션 -->
+    <section class="section nanum">
+      <div class="nanum-box">
+        <div class="nanum-text">
+          <span class="nanum-badge">💛 나눔 에디션</span>
+          <h3>사는 것만으로 유기동물을 도울 수 있어요</h3>
+          <p>나눔 에디션 상품은 구매 금액의 <b>10%</b>를 유기동물 보호소에 기부해요.<br>모인 기부금은 사료와 담요로 바꿔 매달 보호소에 전달해요.</p>
+          <div class="nanum-total">지금까지 모인 기부금<strong id="donationTotal">0원</strong></div>
+          <a href="about.html#nanum" class="more">함께하는 나눔 보기 +</a>
+        </div>
+        <div class="grid-3">
+          <div class="product" data-id="n1" data-name="나눔 에디션 노즈워크 매트" data-price="22000" data-nanum="true"><a href="detail.html?id=n1"><div class="img-box"><img src="images/n1.jpg" alt="나눔 에디션 노즈워크 매트" onerror="this.remove()">나눔 상품</div><p class="name">나눔 에디션 노즈워크 매트</p></a><p class="price">22,000원</p><p class="give">🐾 2,200원 기부</p><button class="cart-btn">장바구니 담기</button></div>
+          <div class="product" data-id="n2" data-name="나눔 에디션 유기농 간식 3종" data-price="15000" data-nanum="true"><a href="detail.html?id=n2"><div class="img-box"><img src="images/n2.jpg" alt="나눔 에디션 유기농 간식 3종" onerror="this.remove()">나눔 상품</div><p class="name">나눔 에디션 유기농 간식 3종</p></a><p class="price">15,000원</p><p class="give">🐾 1,500원 기부</p><button class="cart-btn">장바구니 담기</button></div>
+          <div class="product" data-id="n3" data-name="나눔 에디션 에코 산책 가방" data-price="18000" data-nanum="true"><a href="detail.html?id=n3"><div class="img-box"><img src="images/n3.jpg" alt="나눔 에디션 에코 산책 가방" onerror="this.remove()">나눔 상품</div><p class="name">나눔 에디션 에코 산책 가방</p></a><p class="price">18,000원</p><p class="give">🐾 1,800원 기부</p><button class="cart-btn">장바구니 담기</button></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. 포토 리뷰 -->
     <section class="section review">
       <div class="sec-head">
         <h2>포토 리뷰 <small>실제 보호자들의 사용 후기</small></h2>
-        <a href="review.html" class="more">리뷰 더보기 +</a>
+        <a href="review.html?tab=photo" class="more">리뷰 더보기 +</a>
       </div>
       <div class="grid-5">
-        <div><div class="img-box">리뷰 사진</div><p class="meta">★★★★★ · 포메라니안 3살</p><p class="text">기호성이 좋아서 잘 먹어요!</p></div>
-        <div><div class="img-box">리뷰 사진</div><p class="meta">★★★★★ · 코리안숏헤어 1살</p><p class="text">먼지가 적고 응고력이 좋아요.</p></div>
-        <div><div class="img-box">리뷰 사진</div><p class="meta">★★★★☆ · 푸들 10살</p><p class="text">노견인데 관절 간식 잘 먹어요.</p></div>
-        <div><div class="img-box">리뷰 사진</div><p class="meta">★★★★★ · 러시안블루 5살</p><p class="text">스크래쳐 튼튼하고 예뻐요.</p></div>
-        <div><div class="img-box">리뷰 사진</div><p class="meta">★★★★★ · 비숑 2살</p><p class="text">정기배송으로 편하게 받아요.</p></div>
+        <div><a href="review.html?tab=photo"><div class="img-box"><img src="images/review1.jpg" alt="포토 리뷰 1">리뷰 사진</div></a><p class="meta">★★★★★ · 포메라니안 3살</p><p class="text">기호성이 좋아서 잘 먹어요!</p></div>
+        <div><a href="review.html?tab=photo"><div class="img-box"><img src="images/review2.jpg" alt="포토 리뷰 2">리뷰 사진</div></a><p class="meta">★★★★★ · 코리안숏헤어 1살</p><p class="text">먼지가 적고 응고력이 좋아요.</p></div>
+        <div><a href="review.html?tab=photo"><div class="img-box"><img src="images/review3.jpg" alt="포토 리뷰 3">리뷰 사진</div></a><p class="meta">★★★★☆ · 푸들 10살</p><p class="text">노견인데 관절 간식 잘 먹어요.</p></div>
+        <div><a href="review.html?tab=photo"><div class="img-box"><img src="images/review4.jpg" alt="포토 리뷰 4">리뷰 사진</div></a><p class="meta">★★★★★ · 러시안블루 5살</p><p class="text">스크래쳐 튼튼하고 예뻐요.</p></div>
+        <div><a href="review.html?tab=photo"><div class="img-box"><img src="images/review5.jpg" alt="포토 리뷰 5">리뷰 사진</div></a><p class="meta">★★★★★ · 비숑 2살</p><p class="text">정기배송으로 편하게 받아요.</p></div>
       </div>
     </section>
 
@@ -154,7 +214,7 @@
           <h2>진행중인 이벤트</h2>
           <a href="event.html" class="more">더보기 +</a>
         </div>
-        <a href="event.html"><div class="img-box event-img">이벤트 배너 이미지</div></a>
+        <a href="event.html"><div class="img-box event-img"><img src="images/event_main.jpg" alt="포토 리뷰 남기고 적립금 3,000원 받기">이벤트 배너 이미지</div></a>
       </div>
       <div>
         <div class="sec-head">
@@ -171,12 +231,13 @@
     <div class="inner">
       <div>
         <ul class="foot-menu">
-          <li><a href="support.html">공지사항</a></li>
-          <li><a href="support.html">자주 하는 질문</a></li>
-          <li><a href="support.html">1:1 문의</a></li>
-          <li><a href="about.html">함께하는 나눔</a></li>
-          <li><a href="#">이용약관</a></li>
-          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="support.html#notice">공지사항</a></li>
+          <li><a href="support.html#faq">자주 하는 질문</a></li>
+          <li><a href="support.html#qna">1:1 문의</a></li>
+          <li><a href="about.html#nanum">함께하는 나눔</a></li>
+          <li><a href="support.html#policy">이용약관</a></li>
+          <li><a href="support.html#policy">개인정보처리방침</a></li>
+          <li><a href="guestbook.html">방명록</a></li>
         </ul>
         <p class="foot-info">
           상호명 펫블리(petbly) · 대표 000 · 사업자등록번호 000-00-00000<br>
@@ -191,14 +252,9 @@
   </footer>
 
   <script src="common.js"></script>
+  <script src="products.js"></script>
   <script>
-    // ===== 장바구니 담기 버튼 =====
-    document.querySelectorAll('.product[data-id] .cart-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.product');
-        addToCart({ id: card.dataset.id, name: card.dataset.name, price: Number(card.dataset.price) });
-      });
-    });
+    // ===== 장바구니 담기 버튼: products.js의 bindCart()가 연결해요 =====
 
     // ===== 우리 아이 맞춤 추천 (로그인 상태에 따라) =====
     const me = currentUser();
@@ -213,6 +269,48 @@
     } else if (me) {
       document.getElementById('petBtn').href = 'mypage.html';
     }
+
+    // ===== 마이펫 생일 배너 =====
+    (function () {
+      const user = currentUser();
+      const $ = id => document.getElementById(id);
+      if (!user) return;                         // 비로그인: 기본 안내 그대로
+      if (!user.pet || !user.pet.birthday) {     // 로그인했지만 생일 정보 없음
+        $('bdayTitle').textContent = user.name + '님, 마이펫 생일을 알려주세요';
+        $('bdayBtn').textContent = '마이페이지에서 등록하기';
+        $('bdayBtn').href = 'mypage.html';
+        return;
+      }
+      const pet = user.pet;
+      const left = daysToBirthday(pet.birthday);
+      const [, m, d] = pet.birthday.split('-').map(Number);
+      $('bdayBtn').style.display = 'none';
+      if (left === 0) {
+        $('bdayBadge').textContent = '🎉 HAPPY BIRTHDAY';
+        $('bdayTitle').textContent = '오늘은 ' + pet.name + '의 생일이에요!';
+        $('bdayDesc').textContent = '생일 쿠폰 10%가 장바구니에 자동으로 적용돼요. ' + pet.name + '에게 특별한 선물을 해 주세요.';
+        document.getElementById('bday').classList.add('today');
+      } else if (left <= 7) {
+        $('bdayBadge').textContent = '🎂 D-' + left;
+        $('bdayTitle').textContent = pet.name + '의 생일이 ' + left + '일 남았어요';
+        $('bdayDesc').textContent = '지금 생일 쿠폰 10%를 쓸 수 있어요. 장바구니에서 자동으로 할인돼요.';
+      } else {
+        $('bdayBadge').textContent = '🎂 D-' + left;
+        $('bdayTitle').textContent = pet.name + '의 생일은 ' + m + '월 ' + d + '일이에요';
+        $('bdayDesc').textContent = '생일 7일 전부터 10% 생일 쿠폰을 쓸 수 있어요. 미리 생일 선물을 골라 보세요.';
+      }
+    })();
+
+    // ===== 한정판 판매 종료 D-day =====
+    (function () {
+      const end = new Date(2026, 11, 31);       // 판매 종료일: 2026년 12월 31일
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const left = Math.round((end - today) / 86400000);
+      document.getElementById('collabDday').textContent = left > 0 ? '판매 종료까지 D-' + left : left === 0 ? '오늘 판매 종료' : '판매 종료';
+    })();
+
+    // ===== 나눔 에디션 기부금 =====
+    document.getElementById('donationTotal').textContent = won(totalDonation());
 
     // ===== 메인 배너 슬라이드 =====
     const slides = document.querySelector('.slides');
@@ -242,18 +340,22 @@
 
     // ===== 맞춤 케어 가이드 탭 =====
     const guides = [
-      { title: '퍼피·키튼 (0~1살)', desc: '빠르게 자라는 시기라 단백질과 칼슘이 충분한 성장기 전용 사료가 필요해요. 이갈이 시기에는 부드러운 치발기 장난감이 도움이 돼요.', items: ['성장기 사료', '치발기 장난감', '배변 훈련 패드'] },
-      { title: '어덜트 (1~7살)', desc: '활동량에 맞게 칼로리를 조절하고 체중을 관리하는 것이 중요해요. 산책과 놀이로 충분히 움직이게 해 주세요.', items: ['체중 관리 사료', '산책 하네스', '노즈워크 장난감'] },
-      { title: '시니어 (7살 이상)', desc: '소화가 잘 되는 저칼로리 사료와 관절 건강을 위한 영양제를 챙겨 주세요. 푹신한 방석으로 관절 부담을 줄여 주세요.', items: ['시니어 사료', '관절 영양제', '메모리폼 방석'] },
-      { title: '초보 보호자 입문 가이드', desc: '처음 반려동물을 데려온다면 사료, 식기, 배변용품, 하우스부터 준비하세요. 펫블리의 입문 세트로 한 번에 준비할 수 있어요.', items: ['식기·급수기', '하우스', '입문 용품 세트'] }
+      { title: '퍼피·키튼 (0~1살)', desc: '빠르게 자라는 시기라 단백질과 칼슘이 충분한 성장기 전용 사료가 필요해요. 이갈이 시기에는 부드러운 장난감이 도움이 돼요.', items: ['d1', 'd8', 'b3'] },
+      { title: '어덜트 (1~7살)', desc: '활동량에 맞게 칼로리를 조절하고 체중을 관리하는 것이 중요해요. 산책과 놀이로 충분히 움직이게 해 주세요.', items: ['b1', 'd5', 'n1'] },
+      { title: '시니어 (7살 이상)', desc: '소화가 잘 되는 저칼로리 사료와 관절 건강을 위한 영양제를 챙겨 주세요. 푹신한 방석으로 관절 부담을 줄여 주세요.', items: ['r1', 'd3', 'r4'] },
+      { title: '초보 보호자 입문 가이드', desc: '처음 반려동물을 데려온다면 사료, 식기, 배변용품, 하우스부터 준비하세요. 처음 1주일은 조용히 적응을 도와주세요.', items: ['c3', 'r3', 'e11'] }
     ];
     const tabButtons = document.querySelectorAll('.tabs button');
 
     function showGuide(n) {
       tabButtons.forEach((b, i) => b.classList.toggle('active', i === n));
+      document.getElementById('careImg').src = 'images/care' + (n + 1) + '.jpg';
       document.getElementById('careTitle').textContent = guides[n].title;
       document.getElementById('careDesc').textContent = guides[n].desc;
-      document.getElementById('careItems').innerHTML = guides[n].items.map(t => `<div class="img-box">${t}</div>`).join('');
+      document.getElementById('careItems').innerHTML = guides[n].items.map(id => {
+        const p = findProduct(id);
+        return `<a href="detail.html?id=${id}" class="care-item"><div class="img-box"><img src="images/${id}.jpg" alt="${p.name}">${p.name}</div><span>${p.name}</span></a>`;
+      }).join('');
     }
     tabButtons.forEach((b, i) => b.addEventListener('click', () => showGuide(i)));
     showGuide(0);

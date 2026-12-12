@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정기배송 | 펫블리 petbly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
+  <div class="top-bar">
+    <div class="inner">
+      <h1><a href="index.html" class="logo"><span class="logo-paw">🐾</span>petbly <b>펫블리</b></a></h1>
+      <ul class="util-menu">
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html">회원가입</a></li>
+        <li><a href="guestbook.html">방명록</a></li>
+        <li><a href="cart.html">장바구니</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 내비게이션: 마우스를 올리면 2차 메뉴가 펼쳐져요 -->
+  <nav class="gnb-wrap">
+    <div class="inner">
+      <ul class="gnb">
+        <li><a href="about.html">브랜드 소개</a>
+          <ul class="sub"><li><a href="about.html#story">펫블리 스토리</a></li><li><a href="about.html#care">맞춤 케어 가이드</a></li><li><a href="about.html#nanum">함께하는 나눔</a></li></ul>
+        </li>
+        <li><a href="dogshop.html">강아지 샵</a>
+          <ul class="sub wide"><li><a href="dogshop.html">전체상품</a></li><li><a href="dogshop.html?cat=사료">사료</a></li><li><a href="dogshop.html?cat=간식">간식</a></li><li><a href="dogshop.html?cat=영양제">영양제</a></li><li><a href="dogshop.html?cat=리드줄·하네스">리드줄·하네스</a></li><li><a href="dogshop.html?cat=의류">의류</a></li><li><a href="dogshop.html?cat=장난감">장난감</a></li><li><a href="dogshop.html?cat=위생용품">위생용품</a></li><li><a href="dogshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li><a href="catshop.html">고양이 샵</a>
+          <ul class="sub wide"><li><a href="catshop.html">전체상품</a></li><li><a href="catshop.html?cat=사료">사료</a></li><li><a href="catshop.html?cat=간식">간식</a></li><li><a href="catshop.html?cat=영양제">영양제</a></li><li><a href="catshop.html?cat=모래·화장실">모래·화장실</a></li><li><a href="catshop.html?cat=스크래쳐·캣타워">스크래쳐·캣타워</a></li><li><a href="catshop.html?cat=장난감">장난감</a></li><li><a href="catshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li class="on"><a href="subscribe.html">정기배송</a>
+          <ul class="sub"><li><a href="subscribe.html#guide">정기배송 안내</a></li><li><a href="subscribe.html#items">정기배송 상품</a></li><li><a href="subscribe.html#apply">정기배송 신청</a></li></ul>
+        </li>
+        <li><a href="review.html">상품 리뷰</a>
+          <ul class="sub"><li><a href="review.html?tab=all">전체 리뷰</a></li><li><a href="review.html?tab=photo">포토 리뷰</a></li><li><a href="review.html?tab=mypet">마이펫 맞춤 리뷰</a></li></ul>
+        </li>
+        <li><a href="event.html">이벤트</a>
+          <ul class="sub"><li><a href="event.html#ing">진행중인 이벤트</a></li><li><a href="event.html#winner">당첨자 발표</a></li></ul>
+        </li>
+        <li><a href="support.html">고객센터</a>
+          <ul class="sub"><li><a href="support.html#notice">공지사항</a></li><li><a href="support.html#faq">자주 묻는 질문</a></li><li><a href="support.html#qna">1:1 문의</a></li></ul>
+        </li>
+      </ul>
+      <form class="search" action="search.html">
+        <input type="text" name="q" placeholder="검색어를 입력하세요" aria-label="검색어">
+        <button type="submit" aria-label="검색">🔍</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="page-banner inner"><img src="images/page_sub.jpg" alt="정기배송"></div>
+
+  <main class="inner">
+    <ul class="anchor-tabs">
+      <li><a href="#guide">정기배송 안내</a></li><li><a href="#items">정기배송 상품</a></li><li><a href="#apply">정기배송 신청</a></li>
+    </ul>
+
+    <section class="section" id="guide">
+      <div class="sec-head"><h2>정기배송 안내 <small>떨어질 걱정 없이 원하는 주기로 받아요</small></h2></div>
+      <div class="steps">
+        <div><span>STEP 1</span><b>상품 고르기</b><p>사료 · 모래 · 배변패드 중 정기배송 상품을 골라요.</p></div>
+        <div><span>STEP 2</span><b>주기 정하기</b><p>2주 · 4주 · 8주 중 우리 아이에게 맞는 주기를 골라요.</p></div>
+        <div><span>STEP 3</span><b>자동 배송</b><p>첫 배송일부터 정해진 주기마다 자동으로 보내 드려요.</p></div>
+      </div>
+      <div class="values">
+        <div><b>💸 10% 할인</b><p>정기배송 상품은 매번 10% 할인돼요.</p></div>
+        <div><b>🚚 무료배송</b><p>금액과 상관없이 배송비가 무료예요.</p></div>
+        <div><b>⏭ 건너뛰기</b><p>아직 남았다면 마이페이지에서 한 번 건너뛸 수 있어요.</p></div>
+        <div><b>🔓 언제든 해지</b><p>위약금 없이 언제든 해지할 수 있어요.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="items">
+      <div class="sec-head"><h2>정기배송 상품 <small>버튼을 누르면 아래 신청서에 바로 담겨요</small></h2></div>
+      <div class="grid-4" id="subGrid"></div>
+    </section>
+
+    <section class="section" id="apply">
+      <div class="sec-head"><h2>정기배송 신청</h2></div>
+      <form class="sub-form" id="subForm">
+        <div class="field"><label>상품</label><select id="subItem"></select></div>
+        <div class="field">
+          <label>배송 주기</label>
+          <div class="pet-type">
+            <label><input type="radio" name="cycle" value="2"><span>2주마다</span></label>
+            <label><input type="radio" name="cycle" value="4" checked><span>4주마다</span></label>
+            <label><input type="radio" name="cycle" value="8"><span>8주마다</span></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>수량</label><input type="number" id="subQty" value="1" min="1" max="10"></div>
+          <div class="field"><label>첫 배송일</label><input type="date" id="subDate"></div>
+        </div>
+        <div class="sub-calc">
+          <div class="line"><span>상품 금액</span><span id="cPrice">0원</span></div>
+          <div class="line sale"><span>정기배송 할인 (10%)</span><span id="cSale">0원</span></div>
+          <div class="line"><span>배송비</span><span>무료</span></div>
+          <div class="line total"><span>1회 결제 금액</span><b id="cTotal">0원</b></div>
+          <p class="hint" id="cYear"></p>
+        </div>
+        <p class="form-error" id="error"></p>
+        <button type="submit" class="btn-full">정기배송 신청하기</button>
+      </form>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="inner">
+      <div>
+        <ul class="foot-menu">
+          <li><a href="support.html#notice">공지사항</a></li>
+          <li><a href="support.html#faq">자주 하는 질문</a></li>
+          <li><a href="support.html#qna">1:1 문의</a></li>
+          <li><a href="about.html#nanum">함께하는 나눔</a></li>
+          <li><a href="support.html#policy">이용약관</a></li>
+          <li><a href="support.html#policy">개인정보처리방침</a></li>
+          <li><a href="guestbook.html">방명록</a></li>
+        </ul>
+        <p class="foot-info">
+          상호명 펫블리(petbly) · 대표 000 · 사업자등록번호 000-00-00000<br>
+          주소 00시 00구 00로 00 · 이메일 help@petbly.com<br>
+          © petbly. All rights reserved.
+        </p>
+      </div>
+      <div class="cs">
+        고객센터<strong>1588-0000</strong>평일 10:00 ~ 18:00 (점심 12:00 ~ 13:00)
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="products.js"></script>
+  <script>
+    const SUB_RATE = 0.1;
+    const subs = PRODUCTS.filter(p => p.sub);
+    const $ = id => document.getElementById(id);
+
+    // 정기배송 상품 카드 (버튼을 '정기배송 신청'으로)
+    $('subGrid').innerHTML = subs.map(p => productCard(p).replace('<button class="cart-btn" type="button">장바구니 담기</button>',
+      `<button class="cart-btn sub-btn" type="button" data-pick="${p.id}">정기배송 신청</button>`)).join('');
+    document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      $('subItem').value = b.dataset.pick; calc();
+      $('apply').scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // 신청서
+    $('subItem').innerHTML = subs.map(p => `<option value="${p.id}">${p.name} (${won(p.price)})</option>`).join('');
+    const pick = new URLSearchParams(location.search).get('id');
+    if (pick && subs.some(p => p.id === pick)) $('subItem').value = pick;
+    const d = new Date(); d.setDate(d.getDate() + 3);
+    $('subDate').value = d.toISOString().slice(0, 10);
+    $('subDate').min = new Date().toISOString().slice(0, 10);
+
+    function calc() {
+      const p = findProduct($('subItem').value);
+      const qty = Math.max(1, Math.min(10, Number($('subQty').value) || 1));
+      const cycle = Number(document.querySelector('input[name=cycle]:checked').value);
+      const price = p.price * qty, sale = Math.floor(price * SUB_RATE / 10) * 10;
+      $('cPrice').textContent = won(price);
+      $('cSale').textContent = '−' + won(sale);
+      $('cTotal').textContent = won(price - sale);
+      const times = Math.floor(52 / cycle);
+      $('cYear').textContent = `1년 동안 약 ${times}번 배송 · 1년이면 ${won(sale * times)} 아껴요`;
+      return { p, qty, cycle, total: price - sale };
+    }
+    $('subForm').addEventListener('input', calc);
+    $('subForm').addEventListener('change', calc);
+    calc();
+
+    $('subForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const user = currentUser();
+      if (!user) {
+        if (confirm('정기배송은 로그인 후 신청할 수 있어요. 로그인 페이지로 이동할까요?')) location.href = 'login.html?next=subscribe.html';
+        return;
+      }
+      if (!$('subDate').value) return $('error').textContent = '첫 배송일을 골라 주세요.';
+      const c = calc();
+      const list = Store.get('petbly_subs', []);
+      list.unshift({ no: 'SB' + Date.now().toString().slice(-6), userId: user.id, id: c.p.id, name: c.p.name, qty: c.qty, cycle: c.cycle, next: $('subDate').value, total: c.total });
+      Store.set('petbly_subs', list);
+      alert(c.p.name + ' 정기배송을 신청했어요!\n' + c.cycle + '주마다 ' + won(c.total) + '씩 결제돼요.\n마이페이지에서 주기 변경 · 건너뛰기 · 해지를 할 수 있어요.');
+      location.href = 'mypage.html#subs';
+    });
+  </script>
+</body>
+</html>
