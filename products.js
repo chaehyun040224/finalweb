@@ -566,9 +566,9 @@ function maskName(name) {
 // 할인율 (원래 가격이 있을 때)
 function offRate(p) { return p.orig ? Math.round((1 - p.price / p.orig) * 100) : 0; }
 
-// 내일 도착 날짜: "12.13(일)"
+// 오늘 도착 날짜: "12.12(토)"  (오늘배송)
 function tomorrowText() {
-  const d = new Date(); d.setDate(d.getDate() + 1);
+  const d = new Date();
   return (d.getMonth() + 1) + '.' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')';
 }
 
@@ -577,10 +577,6 @@ function productCard(p, opt) {
   opt = opt || {};
   const wished = Store.get('petbly_wish', []).includes(p.id);
   const off = offRate(p);
-  let badge = '';
-  if (p.limited) badge = '<span class="badge dark">한정판</span>';
-  else if (p.nanum) badge = '<span class="badge gold">나눔</span>';
-  else if (p.sub) badge = '<span class="badge violet">정기배송</span>';
   const rank = opt.rank ? `<span class="rank">${opt.rank}</span>` : '';
   const give = p.nanum ? `<p class="give">🐾 ${won(Math.floor(p.price * NANUM_RATE))} 기부</p>` : '';
   const stock = (opt.stock && p.limited)
@@ -598,11 +594,12 @@ function productCard(p, opt) {
         <a class="name" href="detail.html?id=${p.id}">${p.name}</a>
         <button class="wish ${wished ? 'on' : ''}" type="button" aria-label="찜하기">${wished ? '♥' : '♡'}</button>
       </div>
-      ${off ? `<p class="orig">${won(p.orig)}</p>` : ''}
-      <p class="price">${off ? `<span class="off">${off}%</span>` : ''}${won(p.price)}</p>
-      <p class="ship"><span class="fast">내일배송</span>${tomorrowText()} 도착 · ${p.price >= FREE_SHIP ? '무료배송' : '배송비 3,000원'}</p>
-      <p class="star"><b>★ ${p.rating}</b> · 리뷰 ${p.reviews.toLocaleString('ko-KR')}</p>
-      ${badge}${give}${stock}
+      <div class="tags">
+        <span class="tag today">오늘배송</span>${p.sub ? '<span class="tag sub">정기배송</span>' : ''}${p.limited ? '<span class="tag dark">한정판</span>' : ''}${p.nanum ? '<span class="tag gold">나눔</span>' : ''}${p.gift ? '<span class="tag pink">생일선물</span>' : ''}
+      </div>
+      <p class="price">${off ? `<span class="off">${off}%</span>` : ''}${won(p.price)}${off ? `<del>${won(p.orig)}</del>` : ''}</p>
+      <p class="ship">${tomorrowText()} 도착 <span class="dot">·</span> <b>★ ${p.rating}</b> <span class="dot">·</span> 리뷰 ${p.reviews.toLocaleString('ko-KR')}</p>
+      ${give}${stock}
       ${opt.subBtn ? btn : ''}
     </div>`;
 }
