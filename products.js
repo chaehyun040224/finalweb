@@ -643,3 +643,26 @@ function allReviews() {
 }
 
 document.addEventListener('DOMContentLoaded', () => bindCart());
+
+// ===== 상품 카드 디자인 (style.css가 예전 것이어도 카드가 똑같이 보이도록 여기서 넣어요) =====
+(function () {
+  const css = `
+  .pinfo { margin-top: 12px; }
+  .pinfo .name { min-height: 0; }
+  .product .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .product .tag { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 3px; border: none; }
+  .product .tag.today { color: #fff; background: #e8833a; }
+  .product .tag.sub { color: #fff; background: #8a7bc4; }
+  .product .tag.dark { color: #fff; background: #333; }
+  .product .tag.gold { color: #5a4300; background: #f5c542; }
+  .product .tag.pink { color: #fff; background: #e88aa0; }
+  .product .price { margin-top: 8px; font-size: 18px; font-weight: 800; }
+  .product .price .off { color: #e5484d; margin-right: 6px; }
+  .product .price del { font-size: 13px; font-weight: 400; color: #aaa; margin-left: 6px; }
+  .product .ship { margin-top: 4px; font-size: 13px; color: #777; }
+  .product .ship b { color: #e5484d; font-weight: 700; }
+  .product .ship .dot { color: #ccc; margin: 0 2px; }`;
+  const tag = document.createElement('style');
+  tag.textContent = css;
+  document.head.appendChild(tag);
+})();
