@@ -529,3 +529,20 @@ footer .inner { display: flex; justify-content: space-between; }
 /* 로고: 예전 HTML이 남아 있어도 PETBLY만 보이게 */
 .logo { font-family: 'Montserrat', 'Arial Black', sans-serif; font-weight: 800; font-size: 34px; color: #111; text-transform: uppercase; letter-spacing: 0.5px; }
 .logo .logo-paw, .logo b { display: none; }
+
+/* ===== 상품 카드 v2: 이름 → 배송 아이콘 → 가격 → 날짜·별점·리뷰 ===== */
+.pinfo { margin-top: 12px; }
+.pinfo .name { min-height: 0; }
+.product .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 3px; background: none; }
+.tag.today { color: #fff; background: var(--main); }
+.tag.sub { color: #6a5bc0; border: 1px solid #b9b0e3; padding: 3px 5px; }
+.tag.dark { color: #fff; background: #333; }
+.tag.gold { color: #5a4300; background: #f5c542; }
+.tag.pink { color: #c4506b; border: 1px solid #f0b3c2; padding: 3px 5px; }
+.product .price { margin-top: 8px; font-size: 18px; }
+.product .price del { font-size: 13px; font-weight: 400; color: #aaa; margin-left: 6px; }
+.product .ship { margin-top: 4px; font-size: 13px; color: #777; }
+.product .ship b { color: #e5484d; font-weight: 700; }
+.product .ship .dot { color: #ccc; margin: 0 2px; }
+.tag.sub { color: #fff; background: #8a7bc4; border: none; padding: 4px 6px; }
