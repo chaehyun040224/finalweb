@@ -183,8 +183,8 @@
     // 주문 내역
     function renderOrders() {
       const list = Store.get('petbly_orders', []).filter(o => o.userId === user.id);
-      $('orderList').innerHTML = list.length ? `<table class="table"><thead><tr><th>주문일</th><th>주문번호</th><th>상품</th><th>결제 금액</th><th>상태</th></tr></thead><tbody>${
-        list.map(o => `<tr><td>${o.date}</td><td>${o.no}</td><td class="l">${o.items[0].name}${o.items.length > 1 ? ' 외 ' + (o.items.length - 1) + '건' : ''}</td><td>${won(o.total)}</td><td><span class="status">배송 준비중</span></td></tr>`).join('')
+      $('orderList').innerHTML = list.length ? `<table class="table"><thead><tr><th>주문일</th><th>주문번호</th><th>상품</th><th>결제 금액</th><th>결제 수단</th><th>상태</th></tr></thead><tbody>${
+        list.map(o => `<tr><td>${o.date}</td><td>${o.no}</td><td class="l">${o.items[0].name}${o.items.length > 1 ? ' 외 ' + (o.items.length - 1) + '건' : ''}</td><td>${won(o.total)}</td><td class="l" style="font-size:13px">${o.pay || '-'}</td><td><span class="status">${o.status || '결제 완료'}</span></td></tr>`).join('')
       }</tbody></table>` : '<p class="empty-msg">아직 주문한 상품이 없어요. <a href="index.html">쇼핑하러 가기 →</a></p>';
     }
 
