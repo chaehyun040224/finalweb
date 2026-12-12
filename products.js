@@ -1,5 +1,5 @@
 // ===== 펫블리 상품 데이터 =====
-// pet: dog(강아지) / cat(고양이) / both(공용). 상품 사진은 images/상품id.jpg
+// pet: dog(강아지) / cat(고양이) / both(공용). 상품 사진은 상품id.jpg
 const PRODUCTS = [
  {
   "id": "b1",
@@ -9,6 +9,7 @@ const PRODUCTS = [
   "price": 54000,
   "rating": 4.9,
   "reviews": 1204,
+  "orig": 65900,
   "sub": true
  },
  {
@@ -19,6 +20,7 @@ const PRODUCTS = [
   "price": 32000,
   "rating": 4.8,
   "reviews": 512,
+  "orig": 35600,
   "sub": true
  },
  {
@@ -29,6 +31,7 @@ const PRODUCTS = [
   "price": 36000,
   "rating": 4.8,
   "reviews": 388,
+  "orig": 40900,
   "sub": true
  },
  {
@@ -38,7 +41,8 @@ const PRODUCTS = [
   "name": "관절 영양 간식",
   "price": 15900,
   "rating": 4.7,
-  "reviews": 298
+  "reviews": 298,
+  "orig": 18700
  },
  {
   "id": "d2",
@@ -47,7 +51,8 @@ const PRODUCTS = [
   "name": "수제 오리목뼈 간식 200g",
   "price": 9900,
   "rating": 4.8,
-  "reviews": 640
+  "reviews": 640,
+  "orig": 13200
  },
  {
   "id": "g1",
@@ -57,6 +62,7 @@ const PRODUCTS = [
   "price": 12900,
   "rating": 4.9,
   "reviews": 156,
+  "orig": 15400,
   "gift": true
  },
  {
@@ -75,7 +81,8 @@ const PRODUCTS = [
   "name": "피부·모질 오메가3 60캡슐",
   "price": 24000,
   "rating": 4.6,
-  "reviews": 174
+  "reviews": 174,
+  "orig": 28600
  },
  {
   "id": "d5",
@@ -93,7 +100,8 @@ const PRODUCTS = [
   "name": "자동 리드줄 5m",
   "price": 27000,
   "rating": 4.6,
-  "reviews": 190
+  "reviews": 190,
+  "orig": 30000
  },
  {
   "id": "n3",
@@ -103,6 +111,7 @@ const PRODUCTS = [
   "price": 18000,
   "rating": 4.8,
   "reviews": 77,
+  "orig": 21400,
   "nanum": true
  },
  {
@@ -113,6 +122,7 @@ const PRODUCTS = [
   "price": 38000,
   "rating": 4.9,
   "reviews": 64,
+  "orig": 47500,
   "limited": [
    23,
    100
@@ -125,7 +135,8 @@ const PRODUCTS = [
   "name": "니트 터틀넥 스웨터",
   "price": 22000,
   "rating": 4.7,
-  "reviews": 318
+  "reviews": 318,
+  "orig": 25900
  },
  {
   "id": "g2",
@@ -145,6 +156,7 @@ const PRODUCTS = [
   "price": 24000,
   "rating": 4.9,
   "reviews": 141,
+  "orig": 26700,
   "gift": true
  },
  {
@@ -155,6 +167,7 @@ const PRODUCTS = [
   "price": 22000,
   "rating": 4.8,
   "reviews": 103,
+  "orig": 29300,
   "nanum": true
  },
  {
@@ -164,7 +177,8 @@ const PRODUCTS = [
   "name": "삑삑이 라텍스 공 3종",
   "price": 8900,
   "rating": 4.5,
-  "reviews": 522
+  "reviews": 522,
+  "orig": 10900
  },
  {
   "id": "b3",
@@ -174,6 +188,7 @@ const PRODUCTS = [
   "price": 19800,
   "rating": 4.8,
   "reviews": 875,
+  "orig": 22500,
   "sub": true
  },
  {
@@ -184,6 +199,7 @@ const PRODUCTS = [
   "price": 18500,
   "rating": 4.7,
   "reviews": 402,
+  "orig": 22600,
   "sub": true
  },
  {
@@ -193,7 +209,8 @@ const PRODUCTS = [
   "name": "저자극 약산성 샴푸 300ml",
   "price": 16000,
   "rating": 4.7,
-  "reviews": 266
+  "reviews": 266,
+  "orig": 20000
  },
  {
   "id": "r4",
@@ -202,7 +219,8 @@ const PRODUCTS = [
   "name": "노령견 메모리폼 방석",
   "price": 39000,
   "rating": 4.8,
-  "reviews": 207
+  "reviews": 207,
+  "orig": 48800
  },
  {
   "id": "e1",
@@ -212,6 +230,7 @@ const PRODUCTS = [
   "price": 29000,
   "rating": 4.8,
   "reviews": 455,
+  "orig": 38700,
   "sub": true
  },
  {
@@ -231,7 +250,8 @@ const PRODUCTS = [
   "name": "츄르 참치맛 20개입",
   "price": 11500,
   "rating": 4.9,
-  "reviews": 742
+  "reviews": 742,
+  "orig": 15300
  },
  {
   "id": "e3",
@@ -240,7 +260,8 @@ const PRODUCTS = [
   "name": "동결건조 닭가슴살 100g",
   "price": 13000,
   "rating": 4.8,
-  "reviews": 318
+  "reviews": 318,
+  "orig": 15500
  },
  {
   "id": "n2",
@@ -268,7 +289,8 @@ const PRODUCTS = [
   "name": "요로 건강 영양제",
   "price": 25000,
   "rating": 4.7,
-  "reviews": 126
+  "reviews": 126,
+  "orig": 27800
  },
  {
   "id": "b2",
@@ -278,6 +300,7 @@ const PRODUCTS = [
   "price": 12900,
   "rating": 4.8,
   "reviews": 986,
+  "orig": 16100,
   "sub": true
  },
  {
@@ -288,6 +311,7 @@ const PRODUCTS = [
   "price": 14900,
   "rating": 4.7,
   "reviews": 512,
+  "orig": 17500,
   "sub": true
  },
  {
@@ -297,7 +321,8 @@ const PRODUCTS = [
   "name": "후드형 고양이 화장실",
   "price": 39000,
   "rating": 4.6,
-  "reviews": 98
+  "reviews": 98,
+  "orig": 47600
  },
  {
   "id": "b5",
@@ -315,7 +340,8 @@ const PRODUCTS = [
   "name": "골판지 웨이브 스크래쳐",
   "price": 9900,
   "rating": 4.8,
-  "reviews": 604
+  "reviews": 604,
+  "orig": 12400
  },
  {
   "id": "e9",
@@ -324,7 +350,8 @@ const PRODUCTS = [
   "name": "깃털 낚싯대 3종",
   "price": 7900,
   "rating": 4.7,
-  "reviews": 377
+  "reviews": 377,
+  "orig": 9000
  },
  {
   "id": "e10",
@@ -342,7 +369,8 @@ const PRODUCTS = [
   "name": "펠트 숨숨집",
   "price": 32000,
   "rating": 4.8,
-  "reviews": 167
+  "reviews": 167,
+  "orig": 35600
  },
  {
   "id": "c2",
@@ -352,6 +380,7 @@ const PRODUCTS = [
   "price": 29000,
   "rating": 4.9,
   "reviews": 41,
+  "orig": 33000,
   "limited": [
    8,
    100
@@ -365,6 +394,7 @@ const PRODUCTS = [
   "price": 19500,
   "rating": 4.8,
   "reviews": 37,
+  "orig": 26000,
   "limited": [
    41,
    100
@@ -533,36 +563,81 @@ function maskName(name) {
   return name[0] + '*'.repeat(name.length - 2) + name[name.length - 1];
 }
 
-// 상품 카드 HTML
+// 할인율 (원래 가격이 있을 때)
+function offRate(p) { return p.orig ? Math.round((1 - p.price / p.orig) * 100) : 0; }
+
+// 내일 도착 날짜: "12.13(일)"
+function tomorrowText() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  return (d.getMonth() + 1) + '.' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')';
+}
+
+// 상품 카드 HTML (바잇미 스타일)
 function productCard(p, opt) {
   opt = opt || {};
+  const wished = Store.get('petbly_wish', []).includes(p.id);
+  const off = offRate(p);
   let badge = '';
   if (p.limited) badge = '<span class="badge dark">한정판</span>';
   else if (p.nanum) badge = '<span class="badge gold">나눔</span>';
   else if (p.sub) badge = '<span class="badge violet">정기배송</span>';
   const rank = opt.rank ? `<span class="rank">${opt.rank}</span>` : '';
-  const extra = p.nanum ? `<p class="give">🐾 ${won(Math.floor(p.price * NANUM_RATE))} 기부</p>` : '';
+  const give = p.nanum ? `<p class="give">🐾 ${won(Math.floor(p.price * NANUM_RATE))} 기부</p>` : '';
+  const stock = (opt.stock && p.limited)
+    ? `<div class="stock"><div class="stock-bar"><i style="width:${p.limited[0] / p.limited[1] * 100}%"></i></div><span>남은 수량 <b>${p.limited[0]}</b> / ${p.limited[1]}개</span></div>` : '';
+  const btn = opt.subBtn
+    ? `<button class="cart-btn sub-btn" type="button" data-pick="${p.id}">정기배송 신청</button>`
+    : `<button class="cart-btn on-img" type="button" aria-label="장바구니 담기" title="장바구니 담기">🛒</button>`;
   return `
     <div class="product" data-id="${p.id}">
-      <a href="detail.html?id=${p.id}">${rank}
-        <div class="img-box"><img src="images/${p.id}.jpg" alt="${p.name}" onerror="this.remove()">상품 이미지</div>
-        ${badge}<p class="name">${p.name}</p></a>
-      <p class="price">${won(p.price)}</p>
-      <p class="star">★ ${p.rating} (리뷰 ${p.reviews.toLocaleString('ko-KR')})</p>${extra}
-      <button class="cart-btn" type="button">장바구니 담기</button>
+      <div class="thumb">
+        <a href="detail.html?id=${p.id}">${rank}<div class="img-box"><img src="${p.id}.jpg" alt="${p.name}" onerror="this.remove()">상품 이미지</div></a>
+        ${opt.subBtn ? '' : btn}
+      </div>
+      <div class="pinfo">
+        <a class="name" href="detail.html?id=${p.id}">${p.name}</a>
+        <button class="wish ${wished ? 'on' : ''}" type="button" aria-label="찜하기">${wished ? '♥' : '♡'}</button>
+      </div>
+      ${off ? `<p class="orig">${won(p.orig)}</p>` : ''}
+      <p class="price">${off ? `<span class="off">${off}%</span>` : ''}${won(p.price)}</p>
+      <p class="ship"><span class="fast">내일배송</span>${tomorrowText()} 도착 · ${p.price >= FREE_SHIP ? '무료배송' : '배송비 3,000원'}</p>
+      <p class="star"><b>★ ${p.rating}</b> · 리뷰 ${p.reviews.toLocaleString('ko-KR')}</p>
+      ${badge}${give}${stock}
+      ${opt.subBtn ? btn : ''}
     </div>`;
 }
+const FREE_SHIP = 30000;
 
-// 장바구니 담기 버튼 연결 (화면에 있는 모든 상품 카드)
+// 장바구니 담기 · 찜 버튼 연결 (화면에 있는 모든 상품 카드)
 function bindCart(root) {
-  (root || document).querySelectorAll('.product[data-id] .cart-btn').forEach(btn => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-      const p = findProduct(btn.closest('.product').dataset.id);
-      if (p) addToCart({ id: p.id, name: p.name, price: p.price, nanum: p.nanum });
+  (root || document).querySelectorAll('.product[data-id]').forEach(card => {
+    if (card.dataset.bound) return;
+    card.dataset.bound = '1';
+    const p = findProduct(card.dataset.id);
+    if (!p) return;
+    const cart = card.querySelector('.cart-btn:not(.sub-btn)');
+    if (cart) cart.addEventListener('click', () => addToCart({ id: p.id, name: p.name, price: p.price, nanum: p.nanum }));
+    const wish = card.querySelector('.wish');
+    if (wish) wish.addEventListener('click', () => {
+      let list = Store.get('petbly_wish', []);
+      const on = !list.includes(p.id);
+      list = on ? list.concat(p.id) : list.filter(x => x !== p.id);
+      Store.set('petbly_wish', list);
+      document.querySelectorAll(`.product[data-id="${p.id}"] .wish`).forEach(w => { w.classList.toggle('on', on); w.textContent = on ? '♥' : '♡'; });
+      showToast(on ? '찜 목록에 담았어요' : '찜을 취소했어요', on ? 'mypage.html#wish' : '', '찜 목록 보기');
     });
   });
+}
+
+// data-ids="b1,b2" 상자를 상품 카드로 채우기 (data-rank, data-stock 옵션)
+function fillProducts(root) {
+  (root || document).querySelectorAll('[data-ids]').forEach(box => {
+    box.innerHTML = box.dataset.ids.split(',').map((id, i) => {
+      const p = findProduct(id.trim());
+      return p ? productCard(p, { rank: box.dataset.rank ? i + 1 : 0, stock: box.dataset.stock }) : '';
+    }).join('');
+  });
+  bindCart(root);
 }
 
 // 저장된 리뷰 + 기본 리뷰

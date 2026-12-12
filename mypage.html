@@ -11,7 +11,7 @@
   <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
   <div class="top-bar">
     <div class="inner">
-      <h1><a href="index.html" class="logo"><span class="logo-paw">🐾</span>petbly <b>펫블리</b></a></h1>
+      <h1><a href="index.html" class="logo">PETBLY</a></h1>
       <ul class="util-menu">
         <li><a href="login.html">로그인</a></li>
         <li><a href="join.html">회원가입</a></li>
@@ -55,12 +55,12 @@
     </div>
   </nav>
 
-  <div class="page-banner inner"><img src="images/page_my.jpg" alt="마이페이지"></div>
+  <div class="page-banner inner"><img src="page_my.jpg" alt="마이페이지"></div>
 
   <main class="inner" id="my">
     <div class="my-top">
       <div class="my-profile">
-        <img src="images/mypet.jpg" alt="마이펫" id="myPetImg">
+        <img src="mypet.jpg" alt="마이펫" id="myPetImg">
         <div><p class="hi"><b id="myName"></b>님, 반가워요</p><p class="sub" id="myPetLine"></p></div>
       </div>
       <div class="my-stats">
@@ -69,7 +69,7 @@
         <a href="cart.html"><strong id="sCart">0</strong>장바구니</a>
       </div>
     </div>
-    <ul class="anchor-tabs"><li><a href="#pet">마이펫 정보</a></li><li><a href="#orders">주문 내역</a></li><li><a href="#subs">정기배송 관리</a></li><li><a href="#account">회원정보</a></li></ul>
+    <ul class="anchor-tabs"><li><a href="#pet">마이펫 정보</a></li><li><a href="#wish">찜 목록</a></li><li><a href="#orders">주문 내역</a></li><li><a href="#subs">정기배송 관리</a></li><li><a href="#account">회원정보</a></li></ul>
 
     <section class="section" id="pet">
       <div class="sec-head"><h2>마이펫 정보 <small>바꾼 정보로 메인 추천 · 생일 쿠폰이 달라져요</small></h2></div>
@@ -90,6 +90,11 @@
         <p class="form-error" id="petError"></p>
         <button type="submit" class="btn-full">마이펫 정보 저장</button>
       </form>
+    </section>
+
+    <section class="section" id="wish">
+      <div class="sec-head"><h2>찜 목록 <small>♡를 누른 상품이 모여요</small></h2></div>
+      <div class="grid-4" id="wishGrid"></div>
     </section>
 
     <section class="section" id="orders">
@@ -191,7 +196,7 @@
       list.forEach(s => {
         const div = document.createElement('div');
         div.className = 'sub-item';
-        div.innerHTML = `<img src="images/${s.id}.jpg" alt="">
+        div.innerHTML = `<img src="${s.id}.jpg" alt="">
           <div class="si-info"><b>${s.name}</b> × ${s.qty}<p>다음 배송일 <b>${s.next}</b> · 1회 ${won(s.total)}</p></div>
           <select aria-label="배송 주기">${[2, 4, 8].map(c => `<option value="${c}" ${c === s.cycle ? 'selected' : ''}>${c}주마다</option>`).join('')}</select>
           <button class="btn-line sm skip">한 번 건너뛰기</button><button class="btn-line sm stop">해지</button>`;
@@ -216,7 +221,14 @@
       $('logoutBtn2').onclick = () => { if (confirm('로그아웃 할까요?')) logout(); };
     }
 
-    if (user) { renderTop(); renderOrders(); renderSubs(); renderAccount(); }
+    function renderWish() {
+      const ids = Store.get('petbly_wish', []).filter(id => findProduct(id));
+      $('wishGrid').innerHTML = ids.length ? ids.map(id => productCard(findProduct(id))).join('')
+        : '<p class="empty-msg">아직 찜한 상품이 없어요. 상품의 ♡를 눌러 보세요.</p>';
+      bindCart($('wishGrid'));
+    }
+
+    if (user) { renderTop(); renderWish(); renderOrders(); renderSubs(); renderAccount(); }
   </script>
 </body>
 </html>

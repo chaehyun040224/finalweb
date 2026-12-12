@@ -11,7 +11,7 @@
   <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
   <div class="top-bar">
     <div class="inner">
-      <h1><a href="index.html" class="logo"><span class="logo-paw">🐾</span>petbly <b>펫블리</b></a></h1>
+      <h1><a href="index.html" class="logo">PETBLY</a></h1>
       <ul class="util-menu">
         <li><a href="login.html">로그인</a></li>
         <li><a href="join.html">회원가입</a></li>
@@ -55,7 +55,7 @@
     </div>
   </nav>
 
-  <div class="page-banner inner"><img src="images/page_sub.jpg" alt="정기배송"></div>
+  <div class="page-banner inner"><img src="page_sub.jpg" alt="정기배송"></div>
 
   <main class="inner">
     <ul class="anchor-tabs">
@@ -144,8 +144,8 @@
     const $ = id => document.getElementById(id);
 
     // 정기배송 상품 카드 (버튼을 '정기배송 신청'으로)
-    $('subGrid').innerHTML = subs.map(p => productCard(p).replace('<button class="cart-btn" type="button">장바구니 담기</button>',
-      `<button class="cart-btn sub-btn" type="button" data-pick="${p.id}">정기배송 신청</button>`)).join('');
+    $('subGrid').innerHTML = subs.map(p => productCard(p, { subBtn: true })).join('');
+    bindCart();
     document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
       $('subItem').value = b.dataset.pick; calc();
       $('apply').scrollIntoView({ behavior: 'smooth' });

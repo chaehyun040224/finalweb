@@ -11,7 +11,7 @@
   <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
   <div class="top-bar">
     <div class="inner">
-      <h1><a href="index.html" class="logo"><span class="logo-paw">🐾</span>petbly <b>펫블리</b></a></h1>
+      <h1><a href="index.html" class="logo">PETBLY</a></h1>
       <ul class="util-menu">
         <li><a href="login.html">로그인</a></li>
         <li><a href="join.html">회원가입</a></li>
@@ -55,7 +55,7 @@
     </div>
   </nav>
 
-  <div class="page-banner inner"><img src="images/page_about.jpg" alt="브랜드 소개"></div>
+  <div class="page-banner inner"><img src="page_about.jpg" alt="브랜드 소개"></div>
 
   <main class="inner">
     <ul class="anchor-tabs">
@@ -65,7 +65,7 @@
     <!-- 펫블리 스토리 -->
     <section class="section" id="story">
       <div class="story">
-        <img src="images/story.jpg" alt="펫블리 스토리">
+        <img src="story.jpg" alt="펫블리 스토리">
         <div>
           <span class="eyebrow">PETBLY STORY</span>
           <h2>우리 아이에게 꼭 맞는 하루를 고민해요</h2>
@@ -88,7 +88,7 @@
       <div class="sec-head"><h2>맞춤 케어 가이드 <small>시기별로 필요한 사료와 용품</small></h2></div>
       
       <div class="guide-row">
-        <img src="images/care1.jpg" alt="퍼피·키튼 (0~1살)">
+        <img src="care1.jpg" alt="퍼피·키튼 (0~1살)">
         <div>
           <h3>퍼피·키튼 (0~1살)</h3>
           <p>빠르게 자라는 시기라 단백질과 칼슘이 충분한 성장기 전용 사료가 필요해요. 이갈이 시기에는 부드러운 장난감이 도움이 되고, 배변 훈련도 이때 시작해요.</p>
@@ -97,7 +97,7 @@
         </div>
       </div>
       <div class="guide-row">
-        <img src="images/care2.jpg" alt="어덜트 (1~7살)">
+        <img src="care2.jpg" alt="어덜트 (1~7살)">
         <div>
           <h3>어덜트 (1~7살)</h3>
           <p>활동량에 맞게 칼로리를 조절하고 체중을 관리하는 것이 중요해요. 산책과 노즈워크로 충분히 움직이고 머리를 쓰게 해 주세요.</p>
@@ -106,7 +106,7 @@
         </div>
       </div>
       <div class="guide-row">
-        <img src="images/care3.jpg" alt="시니어 (7살 이상)">
+        <img src="care3.jpg" alt="시니어 (7살 이상)">
         <div>
           <h3>시니어 (7살 이상)</h3>
           <p>소화가 잘 되는 저칼로리 사료와 관절 건강을 위한 영양제를 챙겨 주세요. 푹신한 방석으로 관절 부담을 줄이고, 산책은 짧게 자주 하는 게 좋아요.</p>
@@ -115,7 +115,7 @@
         </div>
       </div>
       <div class="guide-row">
-        <img src="images/care4.jpg" alt="초보 보호자 입문 가이드">
+        <img src="care4.jpg" alt="초보 보호자 입문 가이드">
         <div>
           <h3>초보 보호자 입문 가이드</h3>
           <p>처음 반려동물을 데려온다면 사료, 식기, 배변용품, 쉴 곳부터 준비하세요. 처음 1주일은 새 환경에 적응할 수 있게 조용히 지켜봐 주세요.</p>
@@ -129,7 +129,7 @@
     <section class="section" id="nanum">
       <div class="sec-head"><h2>함께하는 나눔 <small>사는 것만으로 유기동물을 도울 수 있어요</small></h2></div>
       <div class="story">
-        <img src="images/nanum.jpg" alt="유기동물 보호소 후원">
+        <img src="nanum.jpg" alt="유기동물 보호소 후원">
         <div>
           <span class="eyebrow gold">💛 NANUM EDITION</span>
           <h2>나눔 에디션 구매 금액의 10%를 기부해요</h2>
@@ -180,10 +180,7 @@
   <script src="products.js"></script>
   <script>
     // data-ids에 적힌 상품을 카드로 그리기
-    document.querySelectorAll('[data-ids]').forEach(box => {
-      box.innerHTML = box.dataset.ids.split(',').map(id => productCard(findProduct(id))).join('');
-    });
-    bindCart();
+    fillProducts();
     document.getElementById('donationTotal').textContent = won(totalDonation());
   </script>
 </body>
