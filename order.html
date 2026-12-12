@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문서 작성 | 펫블리 petbly</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== 주문서 ===== */
+    .order-wrap { display: grid; grid-template-columns: 1fr 360px; gap: 36px; align-items: start; margin-bottom: 100px; }
+    .o-sec { border-top: 2px solid #333; padding: 22px 0 30px; }
+    .o-sec h3 { font-size: 19px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .o-sec h3 label { font-size: 14px; font-weight: 400; color: #555; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+    .o-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .o-row[hidden], .pay-detail[hidden] { display: none; }
+    .o-row > span { font-size: 14px; font-weight: 700; color: #444; }
+    .o-row > span em { color: #e8833a; font-style: normal; }
+    .o-row input, .o-row select { width: 100%; height: 46px; border: 1px solid #ccc; padding: 0 14px; font-size: 15px; font-family: inherit; outline: none; background: #fff; }
+    .o-row input:focus, .o-row select:focus { border-color: #e8833a; }
+    .o-row input[readonly] { background: #f7f7f7; }
+    .addr-line { display: flex; gap: 8px; }
+    .addr-line input { flex: 0 0 160px; }
+    .addr-line button { flex: 0 0 120px; height: 46px; border: 1px solid #333; background: #fff; font-size: 14px; cursor: pointer; }
+    .o-items li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .o-items img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; background: #f3f1ee; }
+    .o-items .nm { flex: 1; font-size: 15px; }
+    .o-items .q { color: #888; font-size: 14px; width: 60px; text-align: center; }
+    .o-items .pr { font-weight: 700; width: 110px; text-align: right; }
+    .pay-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .pay-tabs label { cursor: pointer; }
+    .pay-tabs input { display: none; }
+    .pay-tabs span { display: block; text-align: center; padding: 14px 0; border: 1px solid #ccc; font-size: 14px; }
+    .pay-tabs input:checked + span { border: 2px solid #e8833a; color: #e8833a; font-weight: 700; padding: 13px 0; background: #fff6ee; }
+    .pay-detail { background: #fafafa; padding: 18px 20px; }
+    .pay-detail p { font-size: 13px; color: #777; line-height: 1.6; }
+    .o-summary { border: 2px solid #333; padding: 26px; position: sticky; top: 90px; }
+    .o-summary h3 { font-size: 18px; margin-bottom: 16px; }
+    .o-summary .line { display: flex; justify-content: space-between; font-size: 15px; padding: 7px 0; color: #555; }
+    .o-summary .line.sale { color: #e5484d; }
+    .o-summary .line.total { border-top: 1px solid #ddd; margin-top: 10px; padding-top: 16px; font-size: 18px; color: #222; font-weight: 700; }
+    .o-summary .line.total b { color: #e8833a; font-size: 24px; }
+    .o-summary .give-line { font-size: 13px; color: #8a6a00; background: #fffbe8; padding: 10px 12px; margin: 10px 0; }
+    .o-agree { font-size: 14px; color: #444; margin: 16px 0 6px; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+    .o-agree input { width: 18px; height: 18px; accent-color: #e8833a; flex: 0 0 18px; margin-top: 1px; }
+    .o-note { font-size: 12px; color: #999; margin-top: 10px; line-height: 1.5; }
+    .o-error { color: #d33; font-size: 14px; min-height: 20px; margin: 8px 0; }
+    .o-pay-btn { width: 100%; height: 56px; border: none; background: #e8833a; color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .o-pay-btn:hover { background: #c96a24; }
+    .done-box { max-width: 720px; margin: 0 auto 100px; text-align: center; }
+    .done-box .check { width: 72px; height: 72px; border-radius: 50%; background: #e8833a; color: #fff; font-size: 38px; line-height: 72px; margin: 10px auto 18px; }
+    .done-box h3 { font-size: 28px; margin-bottom: 8px; }
+    .done-box > p { color: #777; margin-bottom: 26px; }
+    .done-table { width: 100%; border-collapse: collapse; border-top: 2px solid #333; text-align: left; margin-bottom: 30px; }
+    .done-table th { width: 150px; background: #fafafa; padding: 14px 16px; font-size: 14px; color: #555; border-bottom: 1px solid #eee; }
+    .done-table td { padding: 14px 16px; font-size: 15px; border-bottom: 1px solid #eee; }
+    .done-table td b { color: #e8833a; }
+    .bank-info { background: #fff6ee; border: 1px solid #f0d9c4; padding: 16px; margin-bottom: 26px; font-size: 15px; line-height: 1.7; }
+    .done-btns { display: flex; gap: 10px; justify-content: center; }
+    .done-btns a { display: inline-block; padding: 14px 34px; font-size: 16px; font-weight: 700; border: 1px solid #333; }
+    .done-btns a.main { background: #333; color: #fff; }
+  </style>
+
+</head>
+<body>
+
+  <!-- 상단: 로고 + 유틸 메뉴 (로그인 상태에 따라 common.js가 바꿔요) -->
+  <div class="top-bar">
+    <div class="inner">
+      <h1><a href="index.html" class="logo">PETBLY</a></h1>
+      <ul class="util-menu">
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html">회원가입</a></li>
+        <li><a href="guestbook.html">방명록</a></li>
+        <li><a href="cart.html">장바구니</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 내비게이션: 마우스를 올리면 2차 메뉴가 펼쳐져요 -->
+  <nav class="gnb-wrap">
+    <div class="inner">
+      <ul class="gnb">
+        <li><a href="about.html">브랜드 소개</a>
+          <ul class="sub"><li><a href="about.html#story">펫블리 스토리</a></li><li><a href="about.html#care">맞춤 케어 가이드</a></li><li><a href="about.html#nanum">함께하는 나눔</a></li></ul>
+        </li>
+        <li><a href="dogshop.html">강아지 샵</a>
+          <ul class="sub wide"><li><a href="dogshop.html">전체상품</a></li><li><a href="dogshop.html?cat=사료">사료</a></li><li><a href="dogshop.html?cat=간식">간식</a></li><li><a href="dogshop.html?cat=영양제">영양제</a></li><li><a href="dogshop.html?cat=리드줄·하네스">리드줄·하네스</a></li><li><a href="dogshop.html?cat=의류">의류</a></li><li><a href="dogshop.html?cat=장난감">장난감</a></li><li><a href="dogshop.html?cat=위생용품">위생용품</a></li><li><a href="dogshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li><a href="catshop.html">고양이 샵</a>
+          <ul class="sub wide"><li><a href="catshop.html">전체상품</a></li><li><a href="catshop.html?cat=사료">사료</a></li><li><a href="catshop.html?cat=간식">간식</a></li><li><a href="catshop.html?cat=영양제">영양제</a></li><li><a href="catshop.html?cat=모래·화장실">모래·화장실</a></li><li><a href="catshop.html?cat=스크래쳐·캣타워">스크래쳐·캣타워</a></li><li><a href="catshop.html?cat=장난감">장난감</a></li><li><a href="catshop.html?cat=하우스·리빙">하우스·리빙</a></li></ul>
+        </li>
+        <li><a href="subscribe.html">정기배송</a>
+          <ul class="sub"><li><a href="subscribe.html#guide">정기배송 안내</a></li><li><a href="subscribe.html#items">정기배송 상품</a></li><li><a href="subscribe.html#apply">정기배송 신청</a></li></ul>
+        </li>
+        <li><a href="review.html">상품 리뷰</a>
+          <ul class="sub"><li><a href="review.html?tab=all">전체 리뷰</a></li><li><a href="review.html?tab=photo">포토 리뷰</a></li><li><a href="review.html?tab=mypet">마이펫 맞춤 리뷰</a></li></ul>
+        </li>
+        <li><a href="event.html">이벤트</a>
+          <ul class="sub"><li><a href="event.html#ing">진행중인 이벤트</a></li><li><a href="event.html#winner">당첨자 발표</a></li></ul>
+        </li>
+        <li><a href="support.html">고객센터</a>
+          <ul class="sub"><li><a href="support.html#notice">공지사항</a></li><li><a href="support.html#faq">자주 묻는 질문</a></li><li><a href="support.html#qna">1:1 문의</a></li></ul>
+        </li>
+      </ul>
+      <form class="search" action="search.html">
+        <input type="text" name="q" placeholder="검색어를 입력하세요" aria-label="검색어">
+        <button type="submit" aria-label="검색">🔍</button>
+      </form>
+    </div>
+  </nav>
+
+
+  <main class="inner" id="orderPage">
+    <div class="page-title"><h2 id="oTitle">주문서 작성</h2><p id="oSub">장바구니 &gt; <b>주문서 작성</b> &gt; 주문 완료</p></div>
+
+    <form class="order-wrap" id="orderForm" novalidate>
+      <div>
+        <!-- 주문 상품 -->
+        <section class="o-sec">
+          <h3>주문 상품 <span id="itemCount" style="font-size:14px;font-weight:400;color:#888"></span></h3>
+          <ul class="o-items" id="itemList"></ul>
+        </section>
+
+        <!-- 주문자 정보 -->
+        <section class="o-sec">
+          <h3>주문자 정보</h3>
+          <div class="o-row"><span>이름 <em>*</em></span><input type="text" id="oName" maxlength="10"></div>
+          <div class="o-row"><span>휴대폰 번호 <em>*</em></span><input type="tel" id="oPhone" maxlength="13" placeholder="010-0000-0000"></div>
+          <div class="o-row"><span>이메일 <em>*</em></span><input type="email" id="oEmail" placeholder="petbly@email.com"></div>
+        </section>
+
+        <!-- 배송지 정보 -->
+        <section class="o-sec">
+          <h3>배송지 정보 <label><input type="checkbox" id="sameAs"> 주문자 정보와 같아요</label></h3>
+          <div class="o-row"><span>받는 분 <em>*</em></span><input type="text" id="rName" maxlength="10"></div>
+          <div class="o-row"><span>연락처 <em>*</em></span><input type="tel" id="rPhone" maxlength="13" placeholder="010-0000-0000"></div>
+          <div class="o-row"><span>주소 <em>*</em></span>
+            <div>
+              <div class="addr-line"><input type="text" id="zip" placeholder="우편번호" readonly><button type="button" id="findAddr">주소 검색</button></div>
+              <input type="text" id="addr1" placeholder="기본 주소 (주소 검색을 눌러 주세요)" readonly style="margin-top:8px;width:100%;height:46px;border:1px solid #ccc;padding:0 14px;font-size:15px;background:#f7f7f7">
+              <input type="text" id="addr2" placeholder="상세 주소 (동·호수)" maxlength="50" style="margin-top:8px;width:100%;height:46px;border:1px solid #ccc;padding:0 14px;font-size:15px">
+            </div>
+          </div>
+          <div class="o-row"><span>배송 요청사항</span>
+            <select id="memo">
+              <option value="">배송 요청사항을 선택해 주세요</option>
+              <option>문 앞에 놓아 주세요</option>
+              <option>경비실에 맡겨 주세요</option>
+              <option>배송 전에 연락 주세요</option>
+              <option>택배함에 넣어 주세요</option>
+              <option value="direct">직접 입력</option>
+            </select>
+          </div>
+          <div class="o-row" id="memoDirectRow" hidden><span></span><input type="text" id="memoDirect" maxlength="50" placeholder="요청사항을 입력해 주세요"></div>
+        </section>
+
+        <!-- 결제 수단 -->
+        <section class="o-sec">
+          <h3>결제 수단</h3>
+          <div class="pay-tabs">
+            <label><input type="radio" name="pay" value="신용카드" checked><span>💳 신용카드</span></label>
+            <label><input type="radio" name="pay" value="무통장입금"><span>🏦 무통장입금</span></label>
+            <label><input type="radio" name="pay" value="카카오페이"><span>카카오페이</span></label>
+            <label><input type="radio" name="pay" value="네이버페이"><span>네이버페이</span></label>
+            <label><input type="radio" name="pay" value="휴대폰 결제"><span>📱 휴대폰</span></label>
+          </div>
+          <div class="pay-detail" id="payCard">
+            <div class="o-row"><span>카드사</span>
+              <select id="cardCo"><option value="">카드사를 선택해 주세요</option><option>신한카드</option><option>KB국민카드</option><option>삼성카드</option><option>현대카드</option><option>롯데카드</option><option>하나카드</option><option>우리카드</option><option>NH농협카드</option><option>BC카드</option></select>
+            </div>
+            <div class="o-row"><span>할부</span>
+              <select id="installment"><option>일시불</option><option>2개월 (무이자)</option><option>3개월 (무이자)</option><option>6개월</option><option>12개월</option></select>
+            </div>
+            <p>결제하기를 누르면 카드사 결제창이 열리는 단계예요. (과제용 사이트라 실제 결제는 되지 않아요)</p>
+          </div>
+          <div class="pay-detail" id="payBank" hidden>
+            <div class="o-row"><span>입금 은행</span>
+              <select id="bank"><option value="">은행을 선택해 주세요</option><option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협은행</option><option>카카오뱅크</option></select>
+            </div>
+            <div class="o-row"><span>입금자명</span><input type="text" id="depositor" maxlength="10" placeholder="입금하실 분의 이름"></div>
+            <p>주문 후 안내되는 계좌로 다음 날 자정까지 입금해 주세요. 기한이 지나면 주문이 자동으로 취소돼요.</p>
+          </div>
+          <div class="pay-detail" id="payEasy" hidden><p id="payEasyText"></p></div>
+        </section>
+      </div>
+
+      <!-- 결제 금액 -->
+      <aside class="o-summary">
+        <h3>결제 금액</h3>
+        <div id="sumLines"></div>
+        <label class="o-agree"><input type="checkbox" id="agree"> [필수] 주문 상품 정보와 결제 금액을 확인했으며, 구매 조건에 동의합니다.</label>
+        <p class="o-error" id="oError"></p>
+        <button type="submit" class="o-pay-btn" id="payBtn">결제하기</button>
+        <p class="o-note">※ 과제용 예시 사이트로 실제 결제와 배송은 이루어지지 않아요. 실제 카드 번호나 개인정보는 입력하지 마세요.</p>
+      </aside>
+    </form>
+  </main>
+
+
+  <footer>
+    <div class="inner">
+      <div>
+        <ul class="foot-menu">
+          <li><a href="support.html#notice">공지사항</a></li>
+          <li><a href="support.html#faq">자주 하는 질문</a></li>
+          <li><a href="support.html#qna">1:1 문의</a></li>
+          <li><a href="about.html#nanum">함께하는 나눔</a></li>
+          <li><a href="support.html#policy">이용약관</a></li>
+          <li><a href="support.html#policy">개인정보처리방침</a></li>
+          <li><a href="guestbook.html">방명록</a></li>
+        </ul>
+        <p class="foot-info">
+          상호명 펫블리(petbly) · 대표 000 · 사업자등록번호 000-00-00000<br>
+          주소 00시 00구 00로 00 · 이메일 help@petbly.com<br>
+          © petbly. All rights reserved.
+        </p>
+      </div>
+      <div class="cs">
+        고객센터<strong>1588-0000</strong>평일 10:00 ~ 18:00 (점심 12:00 ~ 13:00)
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="products.js"></script>
+  <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const user = currentUser();
+    if (!user) location.replace('login.html?next=order.html');
+
+    const FREE = 30000, SHIP = 3000;
+    const items = Store.get('petbly_cart', []).filter(i => i.checked);
+    const page = document.getElementById('orderPage');
+
+    if (user && items.length === 0) {
+      page.innerHTML = `<div class="cart-empty"><h3>주문할 상품이 없어요</h3><p>장바구니에서 주문할 상품을 선택해 주세요.</p><a href="cart.html" class="btn-main">장바구니로 가기</a></div>`;
+    }
+
+    // ===== 금액 계산 =====
+    const sum = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const ship = sum >= FREE ? 0 : SHIP;
+    const discount = birthdayCoupon(user) ? Math.floor(sum * BIRTHDAY_RATE / 10) * 10 : 0;
+    const donation = Math.floor(items.filter(i => i.nanum).reduce((s, i) => s + i.price * i.qty, 0) * NANUM_RATE);
+    const total = sum - discount + ship;
+
+    if (user && items.length) {
+      // 주문 상품
+      $('itemCount').textContent = `총 ${items.length}개`;
+      items.forEach(i => {
+        const li = document.createElement('li');
+        li.innerHTML = `<img src="${i.id}.jpg" alt="" onerror="this.style.visibility='hidden'"><span class="nm"></span><span class="q">${i.qty}개</span><span class="pr">${won(i.price * i.qty)}</span>`;
+        li.querySelector('.nm').textContent = i.name;
+        $('itemList').appendChild(li);
+      });
+
+      // 결제 금액
+      $('sumLines').innerHTML = `
+        <div class="line"><span>상품 금액</span><span>${won(sum)}</span></div>
+        ${discount ? `<div class="line sale"><span>🎂 생일 쿠폰 (10%)</span><span>−${won(discount)}</span></div>` : ''}
+        <div class="line"><span>배송비</span><span>${ship ? won(ship) : '무료'}</span></div>
+        <div class="line total"><span>최종 결제 금액</span><b>${won(total)}</b></div>
+        ${donation ? `<div class="give-line">💛 이번 주문으로 <b>${won(donation)}</b>이 유기동물 보호소에 기부돼요</div>` : ''}`;
+      $('payBtn').textContent = won(total) + ' 결제하기';
+
+      // 주문자 정보 자동 입력 (회원 정보)
+      $('oName').value = user.name || '';
+      $('oPhone').value = user.phone || '';
+      $('oEmail').value = user.email || '';
+    }
+
+    // 휴대폰 번호 자동 하이픈
+    function hyphen(e) {
+      const n = e.target.value.replace(/\D/g, '').slice(0, 11);
+      e.target.value = n.length > 7 ? `${n.slice(0,3)}-${n.slice(3,7)}-${n.slice(7)}` : n.length > 3 ? `${n.slice(0,3)}-${n.slice(3)}` : n;
+    }
+    ['oPhone', 'rPhone'].forEach(id => $(id) && $(id).addEventListener('input', hyphen));
+
+    // 주문자 정보와 같아요
+    $('sameAs') && $('sameAs').addEventListener('change', e => {
+      if (!e.target.checked) return;
+      $('rName').value = $('oName').value;
+      $('rPhone').value = $('oPhone').value;
+    });
+
+    // 주소 검색 (다음 우편번호 서비스). 불러오지 못하면 직접 입력
+    $('findAddr') && $('findAddr').addEventListener('click', () => {
+      if (window.daum && daum.Postcode) {
+        new daum.Postcode({
+          oncomplete: data => {
+            $('zip').value = data.zonecode;
+            $('addr1').value = data.roadAddress || data.jibunAddress;
+            $('addr2').focus();
+          }
+        }).open();
+      } else {
+        $('zip').readOnly = false; $('addr1').readOnly = false;
+        $('zip').style.background = '#fff'; $('addr1').style.background = '#fff';
+        $('zip').focus();
+        $('oError').textContent = '주소 검색을 불러오지 못했어요. 우편번호와 주소를 직접 입력해 주세요.';
+      }
+    });
+
+    // 배송 요청사항 직접 입력
+    $('memo') && $('memo').addEventListener('change', e => { $('memoDirectRow').hidden = e.target.value !== 'direct'; });
+
+    // 결제수단 바꾸기
+    document.querySelectorAll('input[name=pay]').forEach(r => r.addEventListener('change', () => {
+      const v = document.querySelector('input[name=pay]:checked').value;
+      $('payCard').hidden = v !== '신용카드';
+      $('payBank').hidden = v !== '무통장입금';
+      $('payEasy').hidden = !['카카오페이', '네이버페이', '휴대폰 결제'].includes(v);
+      $('payEasyText').textContent = v === '휴대폰 결제'
+        ? '결제하기를 누르면 휴대폰 본인 확인 창이 열리는 단계예요. (과제용 사이트라 실제 결제는 되지 않아요)'
+        : `결제하기를 누르면 ${v} 결제 창이 열리는 단계예요. (과제용 사이트라 실제 결제는 되지 않아요)`;
+    }));
+
+    // 입력하면 오류 문구 지우기
+    $('orderForm') && $('orderForm').addEventListener('input', () => $('oError').textContent = '');
+
+    // ===== 결제하기 =====
+    $('orderForm') && $('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const err = t => { $('oError').textContent = t; return false; };
+      const phoneOk = v => /^01[0-9]-\d{3,4}-\d{4}$/.test(v);
+      const pay = document.querySelector('input[name=pay]:checked').value;
+      const memo = $('memo').value === 'direct' ? $('memoDirect').value.trim() : $('memo').value;
+
+      if (!$('oName').value.trim()) return err('주문자 이름을 입력해 주세요.');
+      if (!phoneOk($('oPhone').value)) return err('주문자 휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.');
+      if (!/^\S+@\S+\.\S+$/.test($('oEmail').value.trim())) return err('이메일을 올바르게 입력해 주세요.');
+      if (!$('rName').value.trim()) return err('받는 분 이름을 입력해 주세요.');
+      if (!phoneOk($('rPhone').value)) return err('받는 분 연락처를 010-0000-0000 형식으로 입력해 주세요.');
+      if (!$('zip').value.trim() || !$('addr1').value.trim()) return err('주소 검색으로 주소를 입력해 주세요.');
+      if (!$('addr2').value.trim()) return err('상세 주소를 입력해 주세요.');
+      if (pay === '신용카드' && !$('cardCo').value) return err('카드사를 선택해 주세요.');
+      if (pay === '무통장입금' && !$('bank').value) return err('입금 은행을 선택해 주세요.');
+      if (pay === '무통장입금' && !$('depositor').value.trim()) return err('입금자명을 입력해 주세요.');
+      if (!$('agree').checked) return err('구매 조건 확인에 동의해 주세요.');
+
+      const payInfo = pay === '신용카드' ? `신용카드 (${$('cardCo').value} · ${$('installment').value})`
+                    : pay === '무통장입금' ? `무통장입금 (${$('bank').value} · 입금자 ${$('depositor').value.trim()})` : pay;
+
+      // 주문 저장 (마이페이지 주문 내역에 나와요)
+      const orderNo = 'PB' + Date.now().toString().slice(-8);
+      const orders = Store.get('petbly_orders', []);
+      orders.unshift({
+        no: orderNo, userId: user.id, items, total, date: new Date().toLocaleDateString('ko-KR'),
+        receiver: $('rName').value.trim(), phone: $('rPhone').value,
+        address: `(${$('zip').value}) ${$('addr1').value} ${$('addr2').value.trim()}`,
+        memo, pay: payInfo, status: pay === '무통장입금' ? '입금 대기' : '결제 완료'
+      });
+      Store.set('petbly_orders', orders);
+      if (donation) Store.set('petbly_donation', Store.get('petbly_donation', 0) + donation);
+
+      // 주문한 상품은 장바구니에서 빼기
+      Store.set('petbly_cart', Store.get('petbly_cart', []).filter(i => !i.checked));
+      renderUtil();
+      showDone(orders[0], pay);
+    });
+
+    // ===== 주문 완료 화면 =====
+    function showDone(o, pay) {
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      page.innerHTML = `
+        <div class="page-title"><h2>주문 완료</h2><p>장바구니 &gt; 주문서 작성 &gt; <b>주문 완료</b></p></div>
+        <div class="done-box">
+          <div class="check">✓</div>
+          <h3>주문이 완료됐어요</h3>
+          <p><b class="who"></b>님, 펫블리를 이용해 주셔서 고마워요.</p>
+          ${pay === '무통장입금' ? `<div class="bank-info">🏦 <b>입금 계좌</b> 펫블리은행 123-456-789012 (예금주: 펫블리)<br>입금 기한: <b>${tomorrow.getMonth() + 1}월 ${tomorrow.getDate()}일 자정까지</b> · 입금 금액 <b>${won(o.total)}</b></div>` : ''}
+          <table class="done-table">
+            <tr><th>주문번호</th><td><b>${o.no}</b></td></tr>
+            <tr><th>주문 상품</th><td class="t-items"></td></tr>
+            <tr><th>받는 분</th><td class="t-recv"></td></tr>
+            <tr><th>배송지</th><td class="t-addr"></td></tr>
+            <tr><th>배송 요청사항</th><td class="t-memo"></td></tr>
+            <tr><th>결제 수단</th><td class="t-pay"></td></tr>
+            <tr><th>결제 금액</th><td><b>${won(o.total)}</b>${donation ? ` <span style="color:#8a6a00;font-size:13px">(기부 ${won(donation)} 포함)</span>` : ''}</td></tr>
+          </table>
+          <div class="done-btns"><a href="mypage.html#orders">주문 내역 보기</a><a href="index.html" class="main">쇼핑 계속하기</a></div>
+        </div>`;
+      // 입력한 글자는 글자 그대로 넣기 (보안)
+      page.querySelector('.who').textContent = user.name;
+      page.querySelector('.t-items').textContent = o.items[0].name + (o.items.length > 1 ? ` 외 ${o.items.length - 1}건` : '');
+      page.querySelector('.t-recv').textContent = `${o.receiver} (${o.phone})`;
+      page.querySelector('.t-addr').textContent = o.address;
+      page.querySelector('.t-memo').textContent = o.memo || '-';
+      page.querySelector('.t-pay').textContent = o.pay;
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
