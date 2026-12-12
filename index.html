@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>펫블리 petbly - 우리 아이 맞춤 반려동물 쇼핑몰</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* 메인 배너 · 이벤트 사진 위 문구 */
+    .slide { position: relative; }
+    .slide-text { position: absolute; top: 50%; left: max(40px, calc(50% - 600px)); transform: translateY(-50%); color: #3b2f28; max-width: 640px; }
+    .slide-text h2 { font-size: 56px; line-height: 1.25; font-weight: 800; margin: 18px 0 16px; letter-spacing: -1px; }
+    .slide-text p { font-size: 20px; color: #5b4c42; }
+    .slide-tag { display: inline-block; background: #e8833a; color: #fff; font-size: 16px; font-weight: 800; padding: 7px 18px; border-radius: 20px; }
+    .slide-tag.blue { background: #5aa9c9; } .slide-tag.violet { background: #8a7bc4; }
+    .event-img { position: relative; }
+    .event-text { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); text-align: left; }
+    .event-text b { display: block; margin-top: 12px; font-size: 30px; line-height: 1.35; color: #3b2f28; }
+    .event-text .slide-tag { font-size: 13px; padding: 5px 14px; }
+  </style>
 </head>
 <body>
 
@@ -58,9 +71,9 @@
   <!-- 3. 메인 배너 슬라이드 -->
   <section class="slider">
     <div class="slides">
-      <a class="slide" href="dogshop.html?cat=의류"><img src="banner1.jpg" alt="따뜻한 겨울, 포근한 우리 아이 - 겨울 신상 컬렉션"></a>
-      <a class="slide" href="join.html"><img src="banner2.jpg" alt="우리 아이에게 딱 맞는 상품만 골라요 - 마이펫 맞춤 추천"></a>
-      <a class="slide" href="subscribe.html"><img src="banner3.jpg" alt="사료와 모래는 정기배송으로 편하게 - 정기배송 10% 할인"></a>
+      <a class="slide" href="dogshop.html?cat=의류"><img src="banner1.jpg" alt="패딩 조끼를 입은 하얀 포메라니안"><div class="slide-text"><span class="slide-tag">2026 WINTER NEW</span><h2>따뜻한 겨울,<br>포근한 우리 아이</h2><p>패딩 조끼 · 담요 · 겨울 산책용품 신상 최대 20% 할인</p></div></a>
+      <a class="slide" href="join.html"><img src="banner2.jpg" alt="나란히 앉은 포메라니안과 러시안블루 고양이"><div class="slide-text"><span class="slide-tag blue">MY PET 맞춤 추천</span><h2>우리 아이에게<br>딱 맞는 상품만 골라요</h2><p>종 · 나이 · 체중을 등록하면 마이펫 맞춤 상품을 추천해 드려요</p></div></a>
+      <a class="slide" href="subscribe.html"><img src="banner3.jpg" alt="사료 봉지 옆에 앉은 치즈 고양이"><div class="slide-text"><span class="slide-tag violet">정기배송 10% 할인</span><h2>사료 · 모래는<br>정기배송으로 편하게</h2><p>2주 · 4주 · 8주 원하는 주기로 자동 배송, 언제든 건너뛰기 가능</p></div></a>
     </div>
     <button class="slider-btn prev" aria-label="이전">‹</button>
     <button class="slider-btn next" aria-label="다음">›</button>
@@ -196,7 +209,7 @@
           <h2>진행중인 이벤트</h2>
           <a href="event.html" class="more">더보기 +</a>
         </div>
-        <a href="event.html"><div class="img-box event-img"><img src="event_main.jpg" alt="포토 리뷰 남기고 적립금 3,000원 받기">이벤트 배너 이미지</div></a>
+        <a href="event.html"><div class="img-box event-img"><img src="event_main.jpg" alt="고깔모자를 쓴 포메라니안">이벤트 배너 이미지<div class="event-text"><span class="slide-tag">WINTER REVIEW EVENT</span><b>포토 리뷰 남기고<br>적립금 3,000원 받기</b></div></div></a>
       </div>
       <div>
         <div class="sec-head">
