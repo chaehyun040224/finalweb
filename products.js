@@ -485,12 +485,24 @@ const REVIEWS = [
   "weight": 4.1,
   "stars": 5,
   "text": "츄르 소리만 나도 달려와요. 약 먹일 때도 최고예요.",
-  "img": null,
+  "img": "review6.jpg",
   "date": "2026. 12. 5."
  },
  {
-  "id": "c1",
+  "id": "b2",
   "user": "강보람",
+  "pet": "고양이",
+  "breed": "러시안블루",
+  "age": 5,
+  "weight": 5.2,
+  "stars": 5,
+  "text": "모래 먼지가 적어서 좋아요. 우리 집 냥이가 봉지에 얼굴을 비비며 좋아해요.",
+  "img": "review7.jpg",
+  "date": "2026. 12. 4."
+ },
+ {
+  "id": "c1",
+  "user": "서지후",
   "pet": "강아지",
   "breed": "말티즈",
   "age": 8,
@@ -498,11 +510,11 @@ const REVIEWS = [
   "stars": 5,
   "text": "한정판이라 서둘러 샀는데 너무 귀여워요. 따뜻해 보여요.",
   "img": null,
-  "date": "2026. 12. 4."
+  "date": "2026. 12. 3."
  },
  {
   "id": "r4",
-  "user": "서지후",
+  "user": "문채원",
   "pet": "강아지",
   "breed": "말티즈",
   "age": 8,
@@ -510,11 +522,11 @@ const REVIEWS = [
   "stars": 5,
   "text": "노견이라 관절이 걱정이었는데 방석에서만 자요.",
   "img": null,
-  "date": "2026. 12. 3."
+  "date": "2026. 12. 2."
  },
  {
   "id": "e8",
-  "user": "문채원",
+  "user": "임도윤",
   "pet": "고양이",
   "breed": "러시안블루",
   "age": 5,
@@ -522,11 +534,11 @@ const REVIEWS = [
   "stars": 4,
   "text": "가격 대비 너무 좋아요. 소파 대신 여기서 긁어요.",
   "img": null,
-  "date": "2026. 12. 2."
+  "date": "2026. 12. 1."
  },
  {
   "id": "d1",
-  "user": "임도윤",
+  "user": "배수아",
   "pet": "강아지",
   "breed": "비숑",
   "age": 1,
@@ -538,7 +550,7 @@ const REVIEWS = [
  },
  {
   "id": "e1",
-  "user": "배수아",
+  "user": "김지은",
   "pet": "고양이",
   "breed": "페르시안",
   "age": 4,
@@ -661,7 +673,9 @@ document.addEventListener('DOMContentLoaded', () => bindCart());
   .product .price del { font-size: 13px; font-weight: 400; color: #aaa; margin-left: 6px; }
   .product .ship { margin-top: 4px; font-size: 13px; color: #777; }
   .product .ship b { color: #e5484d; font-weight: 700; }
-  .product .ship .dot { color: #ccc; margin: 0 2px; }`;
+  .product .ship .dot { color: #ccc; margin: 0 2px; }
+  .mypet-right .product .price del, .bday-items .product .price del { display: none; }
+  .mypet-right .product .ship, .bday-items .product .ship { font-size: 12px; }`;
   const tag = document.createElement('style');
   tag.textContent = css;
   document.head.appendChild(tag);
