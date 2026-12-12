@@ -1,3 +1,6 @@
+/* 로고 서체: Montserrat (구글 폰트) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap');
+
 /* ===== 기본 설정 ===== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: "Pretendard", "Noto Sans KR", "맑은 고딕", sans-serif; color: #333; background: #fff; }
@@ -284,9 +287,7 @@ footer .inner { display: flex; justify-content: space-between; }
    ========================================================= */
 
 /* 로고 */
-.logo { display: flex; align-items: center; gap: 6px; font-size: 28px; font-weight: 800; color: var(--main); letter-spacing: -0.5px; }
-.logo b { color: #333; font-weight: 800; }
-.logo-paw { font-size: 24px; }
+.logo { display: flex; align-items: center; font-family: 'Montserrat', 'Arial Black', sans-serif; font-size: 34px; font-weight: 800; color: #111; letter-spacing: 0.5px; }
 
 /* 이미지가 들어간 칸 */
 .slide { display: block; min-width: 100%; height: 100%; }
@@ -479,10 +480,14 @@ footer .inner { display: flex; justify-content: space-between; }
 .care-items { gap: 14px; }
 
 /* ----- 보정 ----- */
-.logo { width: auto; height: auto; white-space: nowrap; background: none; border: none; }
+.logo { width: auto; height: auto; white-space: nowrap; background: none; border: none; justify-content: flex-start; }
 .product.limited::before { display: none; }
 .slider-btn.prev { left: 40px; }
 .slider-btn.next { right: 40px; }
 .event-guest .event-img { height: auto; aspect-ratio: 840 / 250; }
 .care-body { grid-template-columns: 400px 1fr; }
 .care-body > .img-box { height: auto; aspect-ratio: 1 / 1; }
+
+/* ===== 로고: PETBLY (Montserrat ExtraBold) ===== */
+.logo { font-family: 'Montserrat', 'Arial Black', sans-serif; font-weight: 800; font-size: 34px; color: #111; text-transform: uppercase; letter-spacing: 0.5px; }
+.logo .logo-paw, .logo b { display: none; }
