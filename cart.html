@@ -191,25 +191,8 @@
         return;
       }
 
-      // 주문 내역 저장 (마이페이지에서 사용할 수 있어요)
-      const orderNo = 'PB' + Date.now().toString().slice(-8);
-      const orders = Store.get('petbly_orders', []);
-      orders.unshift({ no: orderNo, userId: user.id, items: picked, total: total, date: new Date().toLocaleDateString('ko-KR') });
-      Store.set('petbly_orders', orders);
-      if (donation) Store.set('petbly_donation', Store.get('petbly_donation', 0) + donation);   // 기부금 누적
-
-      // 주문한 상품은 장바구니에서 빼기
-      Store.set('petbly_cart', getCart().filter(i => !i.checked));
-      renderUtil();
-
-      area.innerHTML = `
-        <div class="order-done">
-          <h3>주문이 완료됐어요</h3>
-          <p><b class="who"></b>님, 펫블리를 이용해 주셔서 감사해요.<br>결제 금액 <b>${won(total)}</b>${donation ? '<br>💛 나눔 에디션 구매로 <b>' + won(donation) + '</b>을 기부했어요' : ''}</p>
-          <div class="num">주문번호 ${orderNo}</div><br>
-          <a href="index.html" class="btn-main">메인으로 가기</a>
-        </div>`;
-      area.querySelector('.who').textContent = user.name;
+      // 주문서 작성 페이지로 이동 (선택한 상품만 주문해요)
+      location.href = 'order.html';
     }
 
     render();
